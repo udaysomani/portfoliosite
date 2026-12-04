@@ -37,7 +37,8 @@ body{font-family:'Nacelle',system-ui,-apple-system,'Segoe UI',sans-serif;line-he
 img{display:block}
 a{color:inherit;text-decoration:none}
 ul,ol{padding:0}
-.page{width:100%;overflow-x:hidden}
+.page{width:100%;overflow-x:clip}
+html{scroll-padding-top:0}
 .page>div{width:100%!important;height:auto!important;min-height:0!important;position:relative!important}
 .lf{position:relative;flex-shrink:1!important;min-width:0}
 .lf>img{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
@@ -49,6 +50,35 @@ ul,ol{padding:0}
 .btn-link:hover{opacity:.85}
 .hotspot{position:absolute;display:block;border-radius:8px}
 .hotspot:focus-visible,.card-link:focus-visible,.btn-link:focus-visible{outline:2px solid #ff5e00;outline-offset:4px}
+/* case-study nav */
+.csnav{pointer-events:none}
+.csnav>*{pointer-events:auto}
+.csnav .back{cursor:pointer;transition:transform .2s ease,opacity .2s}
+.csnav .back:hover{transform:translateX(-2px)}
+.csnav .pills{scrollbar-width:none;-ms-overflow-style:none}
+.csnav .pills::-webkit-scrollbar{display:none}
+.csnav .pill{cursor:pointer;transition:background-color .25s ease;color:#fff}
+.csnav .pill:hover{background-color:rgba(255,255,255,.08)!important}
+.csnav .pill.act,.csnav .pill.act:hover{background-color:rgba(255,255,255,.15)!important}
+.csnav>a.back{flex:0 0 auto!important;display:block}
+.csnav>a.back>div{flex-shrink:0!important}
+.csnav a:focus-visible{outline:2px solid #ff5e00;outline-offset:2px}
+
+.hero-x{position:relative;flex-shrink:0;max-width:none!important}
+.hb{position:absolute;left:0;top:0;width:446.046px;height:128.656px;z-index:2;pointer-events:none}
+.hb-s{position:absolute;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
+.hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:14.9;paint-order:stroke;stroke-linejoin:round}
+.hb-t{position:absolute;left:50%;top:14px;height:59px;line-height:59px;transform:translateX(-50%);white-space:nowrap;font-family:'Nacelle',system-ui,sans-serif;font-weight:600;font-size:42px;letter-spacing:-0.01em;color:#000;transition:opacity .15s ease-in-out}
+.hb-t span{color:#ff5e00}
+.hb-t.fade{opacity:0}
+.hps{position:absolute;width:424.375px;height:425.125px;z-index:1}
+.hp{position:absolute;width:200px;height:200px;overflow:hidden;background:var(--bg0);outline:3.75px solid #313131;cursor:pointer;transition:background-color .3s ease-in-out;-webkit-tap-highlight-color:transparent}
+.hp:focus-visible{outline-color:#ff5e00}
+.hp.on{background:var(--bg1)}
+.hl{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;transform:var(--md);opacity:var(--od);transition:transform .3s ease-in-out,opacity .3s ease-in-out;pointer-events:none;user-select:none}
+.hp.on .hl{transform:var(--mh);opacity:var(--oh)}
+@media (prefers-reduced-motion:reduce){.hl,.hp,.hb-t{transition:none}}
+
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -57,7 +87,7 @@ ul,ol{padding:0}
   .stk{flex-direction:column!important;align-items:stretch!important}
   .stk,.wrp{align-self:stretch!important;width:100%!important;max-width:100%!important}
   .stk>*{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;flex:none!important}
-  .stk>.lf{width:auto!important;max-width:100%!important;align-self:center}
+  .stk>.lf{max-width:100%!important;align-self:center}
   .wrp{flex-wrap:wrap!important;justify-content:flex-start!important;row-gap:16px!important}
   .wrp>*{flex:1 1 150px!important;min-width:150px!important;max-width:100%!important}
   .wrp>.lf{flex:0 1 auto!important;min-width:0!important}
@@ -76,4 +106,9 @@ ul,ol{padding:0}
   [style*="display:flex"]:not([data-dw] *):not([data-dw]){height:auto!important}
   .fh>*{flex:0 0 auto!important}
   .fh .row{flex-wrap:wrap;row-gap:12px}
+  .csnav{gap:12px!important}
+  .csnav>a.back>div{width:46px!important;height:46px!important;min-width:46px}
+  .csnav .pills{overflow-x:auto!important;flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 66px)!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+  .csnav .pills>*{flex:0 0 auto!important;min-width:0!important}
+  .hero-x{height:auto}
 }
