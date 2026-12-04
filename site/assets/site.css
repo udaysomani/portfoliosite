@@ -67,7 +67,7 @@ html{scroll-padding-top:0}
 .hero-x{position:relative;flex-shrink:0;max-width:none!important}
 .hb{position:absolute;left:0;top:0;width:446.046px;height:128.656px;z-index:2;pointer-events:none}
 .hb-s{position:absolute;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
-.hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:14.9;paint-order:stroke;stroke-linejoin:round}
+.hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:8;paint-order:stroke;stroke-linejoin:round}
 .hb-t{position:absolute;left:50%;top:14px;height:59px;line-height:59px;transform:translateX(-50%);white-space:nowrap;font-family:'Nacelle',system-ui,sans-serif;font-weight:600;font-size:42px;letter-spacing:-0.01em;color:#000;transition:opacity .15s ease-in-out}
 .hb-t span{color:#ff5e00}
 .hb-pre{font-weight:inherit}

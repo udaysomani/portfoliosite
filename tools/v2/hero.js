@@ -34,7 +34,7 @@ function panelHtml(name, up) {
     // different hover layer: cross-fade the two while both follow the same motion
     return layerImg(id, md, mh, od, 0, up) + layerImg(hid, md, mh, 0, oh, up);
   }).join('');
-  return `<div class="hp" tabindex="0" role="button" aria-label="${name}" data-say="${A.text[name]}" style="left:${r(x)}px;top:${r(y)}px;--bg0:${bg0};--bg1:${bg1}">${imgs}</div>`;
+  return `<div class="hp" tabindex="0" role="button" aria-label="${name}" data-say="${A.text[name]}" data-col="${({"interaction design":"#003097","illustration":"#044E00","visual design":"#FF2828"})[name] || "#ff5e00"}" style="left:${r(x)}px;top:${r(y)}px;--bg0:${bg0};--bg1:${bg1}">${imgs}</div>`;
 }
 
 const BUBBLE_D = `function bubblePath(dL,dR){var R=function(v){return (v+dR).toFixed(3)},Lx=function(v){return (v+dL).toFixed(3)};return 'M'+R(409.034)+' 3.72559C'+R(428.464)+' 3.72578 '+R(445.669)+' 16.2752 '+R(451.605)+' 34.7764C'+R(460.116)+' 61.3035 '+R(442.612)+' 88.3836 '+R(416.187)+' 92.582'+(dR>0?'L416.187 92.582':'')+'C416.056 106.324 409.05 124.87 394.847 132.296C394.186 132.641 393.533 131.869 393.912 131.227C399.933 121.007 400.464 107.345 397.741 93.1445H'+Lx(52.4741)+'C'+Lx(21.7466)+' 93.1442 '+Lx(0.177322)+' 62.8624 '+Lx(10.2202)+' 33.8223C'+Lx(16.4498)+' 15.809 '+Lx(33.4151)+' 3.72559 '+Lx(52.4751)+' 3.72559H'+R(409.034)+'Z';}`;
@@ -55,7 +55,7 @@ const heroCss = `
 .hero-x{position:relative;flex-shrink:0;max-width:none!important}
 .hb{position:absolute;left:0;top:0;width:446.046px;height:128.656px;z-index:2;pointer-events:none}
 .hb-s{position:absolute;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
-.hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:14.9;paint-order:stroke;stroke-linejoin:round}
+.hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:8;paint-order:stroke;stroke-linejoin:round}
 .hb-t{position:absolute;left:50%;top:14px;height:59px;line-height:59px;transform:translateX(-50%);white-space:nowrap;font-family:'Nacelle',system-ui,sans-serif;font-weight:600;font-size:42px;letter-spacing:-0.01em;color:#000;transition:opacity .15s ease-in-out}
 .hb-t span{color:#ff5e00}
 .hb-pre{font-weight:inherit}
@@ -78,17 +78,17 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function measure(s){var m=document.createElement('span');m.className='hb-t';m.style.cssText='visibility:hidden;left:0;transform:none;font-size:42px';m.innerHTML=(s===DEF?'Hi, I\\u2019m ':'')+'<span>'+s+'</span>';root.appendChild(m);var w=m.getBoundingClientRect().width/(parseFloat(root.style.zoom)||1);root.removeChild(m);return w;}
 function draw(g){path.setAttribute('d',bubblePath(-g,g));}
 function tween(to){if(reduce){cur=to;draw(cur);return;}var from=cur,t0=performance.now();cancelAnimationFrame(anim);(function step(t){var p=Math.min(1,(t-t0)/300),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cur=from+(to-from)*e;draw(cur);if(p<1)anim=requestAnimationFrame(step);})(t0);}
-function say(s){
+function say(s,col){
   if(!BASE_TW)BASE_TW=measure(DEF);
   var tw=measure(s),z=parseFloat(root.style.zoom)||1,avail=document.documentElement.clientWidth/z-16;
   var need=446.046+Math.max(0,tw-BASE_TW),scale=1;
   if(need>avail){need=Math.max(446.046,avail);scale=Math.min(1,(need-64)/tw);}
   tween(Math.max(0,(need-446.046)/2));
   clearTimeout(swapT);txt.classList.add('fade');
-  swapT=setTimeout(function(){word.textContent=s;pre.style.display=s===DEF?'':'none';txt.style.fontSize=(42*scale)+'px';txt.style.top=(14+59*(1-scale)/2)+'px';txt.classList.remove('fade');},reduce?0:150);
+  swapT=setTimeout(function(){if(s===DEF){word.textContent=s;word.style.color='';}else{var k=s.indexOf(' ');word.innerHTML='<i style="font-style:normal;color:#000">'+s.slice(0,k+1)+'</i>'+s.slice(k+1);word.style.color=col;}pre.style.display=s===DEF?'':'none';txt.style.fontSize=(42*scale)+'px';txt.style.top=(14+59*(1-scale)/2)+'px';txt.classList.remove('fade');},reduce?0:150);
 }
 var active=null;
-function on(p){if(active===p)return;if(active)active.classList.remove('on');active=p;if(p){p.classList.add('on');say(p.dataset.say);}else say(DEF);}
+function on(p){if(active===p)return;if(active)active.classList.remove('on');active=p;if(p){p.classList.add('on');say(p.dataset.say,p.dataset.col);}else say(DEF);}
 panels.forEach(function(p){
   p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on(p);});
   p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&active===p)on(null);});
