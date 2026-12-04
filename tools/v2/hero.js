@@ -34,7 +34,7 @@ function panelHtml(name, up) {
     // different hover layer: cross-fade the two while both follow the same motion
     return layerImg(id, md, mh, od, 0, up) + layerImg(hid, md, mh, 0, oh, up);
   }).join('');
-  return `<div class="hp" tabindex="0" role="button" aria-label="${name}" data-say="${A.text[name]}" data-col="${({"interaction design":"#003097","illustration":"#044E00","visual design":"#FF2828"})[name] || "#ff5e00"}" style="left:${r(x)}px;top:${r(y)}px;--bg0:${bg0};--bg1:${bg1}">${imgs}</div>`;
+  return `<div class="hp" tabindex="0" role="button" aria-label="${name}" data-say="${A.text[name]}" data-col="${({"interaction design":"#0080FF","illustration":"#53BB00","visual design":"#FF2828"})[name] || "#ff5e00"}" style="left:${r(x)}px;top:${r(y)}px;--bg0:${bg0};--bg1:${bg1}">${imgs}</div>`;
 }
 
 const BUBBLE_D = `function bubblePath(dL,dR){var R=function(v){return (v+dR).toFixed(3)},Lx=function(v){return (v+dL).toFixed(3)};return 'M'+R(409.034)+' 3.72559C'+R(428.464)+' 3.72578 '+R(445.669)+' 16.2752 '+R(451.605)+' 34.7764C'+R(460.116)+' 61.3035 '+R(442.612)+' 88.3836 '+R(416.187)+' 92.582'+(dR>0?'L416.187 92.582':'')+'C416.056 106.324 409.05 124.87 394.847 132.296C394.186 132.641 393.533 131.869 393.912 131.227C399.933 121.007 400.464 107.345 397.741 93.1445H'+Lx(52.4741)+'C'+Lx(21.7466)+' 93.1442 '+Lx(0.177322)+' 62.8624 '+Lx(10.2202)+' 33.8223C'+Lx(16.4498)+' 15.809 '+Lx(33.4151)+' 3.72559 '+Lx(52.4751)+' 3.72559H'+R(409.034)+'Z';}`;
