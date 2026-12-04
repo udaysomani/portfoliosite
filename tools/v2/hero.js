@@ -45,7 +45,7 @@ function heroHtml(up) {
   return `<div class="hero-x" data-dw="${BOX.w + 24}" style="width:${BOX.w}px;height:${r(BOX.h)}px">
 <div class="hb" aria-live="polite">
 <svg class="hb-s" width="480" height="145" viewBox="0 0 480 145" aria-hidden="true" style="left:-7.477px;top:-3.73px"><path d="${bubblePath(0, 0)}"/></svg>
-<p class="hb-t">Hi, I’m <span>${A.text.me}</span></p>
+<p class="hb-t"><b class="hb-pre">Hi, I’m </b><span>${A.text.me}</span></p>
 </div>
 <div class="hps" style="left:${r(PANELS_AT[0])}px;top:${r(PANELS_AT[1])}px">${panels}</div>
 </div>`;
@@ -58,6 +58,7 @@ const heroCss = `
 .hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:14.9;paint-order:stroke;stroke-linejoin:round}
 .hb-t{position:absolute;left:50%;top:14px;height:59px;line-height:59px;transform:translateX(-50%);white-space:nowrap;font-family:'Nacelle',system-ui,sans-serif;font-weight:600;font-size:42px;letter-spacing:-0.01em;color:#000;transition:opacity .15s ease-in-out}
 .hb-t span{color:#ff5e00}
+.hb-pre{font-weight:inherit}
 .hb-t.fade{opacity:0}
 .hps{position:absolute;width:424.375px;height:425.125px;z-index:1}
 .hp{position:absolute;width:200px;height:200px;overflow:hidden;background:var(--bg0);outline:3.75px solid #313131;cursor:pointer;transition:background-color .3s ease-in-out;-webkit-tap-highlight-color:transparent}
@@ -71,10 +72,10 @@ const heroCss = `
 const heroJs = `(function(){
 var root=document.querySelector('.hero-x');if(!root)return;
 ${BUBBLE_D}
-var path=root.querySelector('.hb-s path'),txt=root.querySelector('.hb-t'),word=txt.querySelector('span'),panels=root.querySelectorAll('.hp');
+var path=root.querySelector('.hb-s path'),txt=root.querySelector('.hb-t'),word=txt.querySelector('span'),pre=txt.querySelector('.hb-pre'),panels=root.querySelectorAll('.hp');
 var DEF=${JSON.stringify(A.text.me)},BASE_TW=0,cur=0,target=0,anim=null,fs=42,swapT=null;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function measure(s){var m=document.createElement('span');m.className='hb-t';m.style.cssText='visibility:hidden;left:0;transform:none;font-size:42px';m.innerHTML='Hi, I\\u2019m <span>'+s+'</span>';root.appendChild(m);var w=m.getBoundingClientRect().width/(parseFloat(root.style.zoom)||1);root.removeChild(m);return w;}
+function measure(s){var m=document.createElement('span');m.className='hb-t';m.style.cssText='visibility:hidden;left:0;transform:none;font-size:42px';m.innerHTML=(s===DEF?'Hi, I\\u2019m ':'')+'<span>'+s+'</span>';root.appendChild(m);var w=m.getBoundingClientRect().width/(parseFloat(root.style.zoom)||1);root.removeChild(m);return w;}
 function draw(g){path.setAttribute('d',bubblePath(-g,g));}
 function tween(to){if(reduce){cur=to;draw(cur);return;}var from=cur,t0=performance.now();cancelAnimationFrame(anim);(function step(t){var p=Math.min(1,(t-t0)/300),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cur=from+(to-from)*e;draw(cur);if(p<1)anim=requestAnimationFrame(step);})(t0);}
 function say(s){
@@ -84,7 +85,7 @@ function say(s){
   if(need>avail){need=Math.max(446.046,avail);scale=Math.min(1,(need-64)/tw);}
   tween(Math.max(0,(need-446.046)/2));
   clearTimeout(swapT);txt.classList.add('fade');
-  swapT=setTimeout(function(){word.textContent=s;txt.style.fontSize=(42*scale)+'px';txt.style.top=(14+59*(1-scale)/2)+'px';txt.classList.remove('fade');},reduce?0:150);
+  swapT=setTimeout(function(){word.textContent=s;pre.style.display=s===DEF?'':'none';txt.style.fontSize=(42*scale)+'px';txt.style.top=(14+59*(1-scale)/2)+'px';txt.classList.remove('fade');},reduce?0:150);
 }
 var active=null;
 function on(p){if(active===p)return;if(active)active.classList.remove('on');active=p;if(p){p.classList.add('on');say(p.dataset.say);}else say(DEF);}

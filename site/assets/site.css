@@ -70,6 +70,7 @@ html{scroll-padding-top:0}
 .hb-s path{fill:#fbfbfb;stroke:#313131;stroke-width:14.9;paint-order:stroke;stroke-linejoin:round}
 .hb-t{position:absolute;left:50%;top:14px;height:59px;line-height:59px;transform:translateX(-50%);white-space:nowrap;font-family:'Nacelle',system-ui,sans-serif;font-weight:600;font-size:42px;letter-spacing:-0.01em;color:#000;transition:opacity .15s ease-in-out}
 .hb-t span{color:#ff5e00}
+.hb-pre{font-weight:inherit}
 .hb-t.fade{opacity:0}
 .hps{position:absolute;width:424.375px;height:425.125px;z-index:1}
 .hp{position:absolute;width:200px;height:200px;overflow:hidden;background:var(--bg0);outline:3.75px solid #313131;cursor:pointer;transition:background-color .3s ease-in-out;-webkit-tap-highlight-color:transparent}
