@@ -6,6 +6,7 @@ const { execSync } = require('child_process');
 
 const SITE = __dirname + '/site';
 const HERO = require('./hero.js');
+const DOCK = require('./dock.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
@@ -86,6 +87,7 @@ html{scroll-padding-top:0}
 .csnav>a.back>div{flex-shrink:0!important}
 .csnav a:focus-visible{outline:2px solid #ff5e00;outline-offset:2px}
 ${HERO.heroCss}
+${DOCK.dockCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -151,8 +153,8 @@ for (const P of PAGES) {
     const hs = $('[data-id="21:5543"]');
     hs.find('[data-leaf="21:5544"]').remove();
     hs.find('[data-leaf="21:5549"]').replaceWith(HERO.heroHtml(up));
-    // floating nav bar (21:5744) sits 8px under the hero section
-    $('[data-id="21:5530"]').append('<div class="lf navbar" data-leaf="21:5744" style="position:relative;flex-shrink:0;align-self:center;width:212px;max-width:100%;aspect-ratio:212 / 56;margin-top:8px;margin-bottom:-64px;z-index:3"></div>');
+    // projects grid is the Archive target; hero is the About target
+    hs.attr('id','about');
   }
   // case-study nav: sticky bar, pills scroll to named sections, back goes home
   const navEl = $('[data-id]').filter((i, el) => (NODES[$(el).attr('data-id')] || {}).name === 'nav section').first();
@@ -271,15 +273,11 @@ for (const P of PAGES) {
   const header = $('[data-id]').filter((i, el) => $(el).find('.btn-link').length && $(el).find('.lf').length).first();
   const logo = header.find('.lf').first();
   if (logo.length) logo.wrap(`<a href="${up || './'}" aria-label="Home"></a>`);
-  // home nav bar image -> hotspots
   if (P.key === 'home') {
-    const nav = $('img[src*="21-5744"]').parent();
-    if (nav.length) {
-      const spots = [['Home', up || './'], ['About me', '#about'], ['Resume', CONF.resume], ['Archive', '#work']];
-      spots.forEach(([label, href], k) => nav.append(`<a class="hotspot" href="${href}" aria-label="${label}" style="left:${pct((8 + 52 * k) / 212)};top:${pct(8 / 56)};width:${pct(40 / 212)};height:${pct(40 / 56)}"></a>`));
-      nav.css('pointer-events', 'auto');
-
-    }
+    const cards = $('.card-link');
+    let g = cards.first().parent();
+    while (g.length && g.find('.card-link').length < cards.length) g = g.parent();
+    if (g.length) g.attr('id', 'work');
   }
   // headings: biggest text on the page becomes the h1
   let best = null, bestSz = 0;
@@ -306,11 +304,12 @@ for (const P of PAGES) {
 <main class="page"${P.key === 'home' ? ' style="padding-bottom:clamp(48px,8vw,120px)"' : ''}>
 ${$.html()}
 </main>
+${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', CONF.resume], ['archive', 'Archive', '#work']]) : ''}
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs : NAV_JS}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
 </script>
 </body>
 </html>
