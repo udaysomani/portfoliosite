@@ -7,11 +7,12 @@ const { execSync } = require('child_process');
 const SITE = __dirname + '/site';
 const HERO = require('./hero.js');
 const DOCK = require('./dock.js');
+const RESUME = require('./resume.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
   email: 'REPLACE_WITH_YOUR_EMAIL@example.com',
-  resume: 'REPLACE_WITH_RESUME_LINK',
+  resume: 'resume/',
 };
 const PAGES = [
   { key: 'home', dir: '', title: 'Uday Somani — Interaction Designer', desc: 'Portfolio of Uday Somani, interaction designer. Case studies: Tohands Design System, ZO Astro, Maidan and InstiJunta.', bg: '#f6f6f6' },
@@ -88,6 +89,7 @@ html{scroll-padding-top:0}
 .csnav a:focus-visible{outline:2px solid #ff5e00;outline-offset:2px}
 ${HERO.heroCss}
 ${DOCK.dockCss}
+${RESUME.resumeCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -266,7 +268,7 @@ for (const P of PAGES) {
     const t = $(el).text().trim();
     if ($(el).children('p,div').length) return;
     const btn = $(el).parent();
-    if (t === 'Resume' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="${CONF.resume}" target="_blank" rel="noopener"></a>`);
+    if (t === 'Resume' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="${up}${CONF.resume}"></a>`);
     if (t === 'Get in Touch!' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="mailto:${CONF.email}"></a>`);
   });
   // logo (first image in header) -> home
@@ -304,7 +306,7 @@ for (const P of PAGES) {
 <main class="page"${P.key === 'home' ? ' style="padding-bottom:clamp(48px,8vw,120px)"' : ''}>
 ${$.html()}
 </main>
-${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', CONF.resume], ['archive', 'Archive', '#work']]) : ''}
+${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', '#work']]) : ''}
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
@@ -318,4 +320,36 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
   console.log('wrote', out, (html.length / 1024).toFixed(0) + 'KB');
+}
+
+// ---------- resume page (hand-built from Figma 21:5772) ----------
+{
+  const up = '../';
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Uday Somani</title>
+<meta name="description" content="Resume of Uday Somani, interaction and visual designer: education, experience, co-curriculars and achievements.">
+<meta property="og:title" content="Resume — Uday Somani">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${up}og.png">
+<link rel="icon" type="image/png" href="${up}favicon.png">
+<link rel="preload" href="${up}assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}assets/site.css">
+</head>
+<body style="background:#f6f6f6">
+<main class="rx-page">
+${RESUME.resumeBody(up, CONF)}
+</main>
+<script>${RESUME.resumeJs}</script>
+</body>
+</html>
+`;
+  fs.mkdirSync(SITE + '/resume', { recursive: true });
+  fs.writeFileSync(SITE + '/resume/index.html', html);
+  execSync(`mkdir -p ${SITE}/img/resume && cp ${__dirname}/site_extra/img/resume/*.webp ${SITE}/img/resume/`);
+  console.log('wrote resume');
 }
