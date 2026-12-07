@@ -168,7 +168,7 @@ var io=new IntersectionObserver(function(entries){
 function revealAbove(y){els.forEach(function(e){if(!e.classList.contains('in')&&e.getBoundingClientRect().top<y)show(e,true);});}
 function init(){revealAbove(innerHeight);els.forEach(function(e){if(!e.classList.contains('in'))io.observe(e);});}
 var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var lim=innerHeight*0.95,k=0;els.forEach(function(e){if(e.classList.contains('in'))return;var r=e.getBoundingClientRect();if(r.top<lim){e.style.setProperty('--rvd',Math.min(k++,6)*70+'ms');show(e,r.bottom<0);}});});},{passive:true});
-if(document.readyState==='complete')init();else addEventListener('load',init);
+init();addEventListener('load',function(){revealAbove(innerHeight);});
 document.addEventListener('click',function(ev){var p=ev.target.closest&&ev.target.closest('.pill');if(!p)return;var s=document.getElementById(p.dataset.target);if(!s)return;
   var top=s.getBoundingClientRect().top;els.forEach(function(e){var r=e.getBoundingClientRect().top;if(r>=top-innerHeight&&r<top+innerHeight*1.2&&!e.classList.contains('in'))show(e,true);});},true);
 })();
