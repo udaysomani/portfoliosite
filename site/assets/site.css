@@ -87,7 +87,7 @@ html{scroll-padding-top:0}
 .dk-i{position:relative;display:block;width:40px;height:40px;flex:0 0 auto;transition:width .2s cubic-bezier(.25,.8,.35,1),height .2s cubic-bezier(.25,.8,.35,1);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .dk-b{position:absolute;inset:0;display:block;background:#fff;border-radius:20%;overflow:hidden}
 .dk-b svg{position:absolute;left:20%;top:20%;width:60%;height:60%;display:block}
-.dk-t{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;background:#313131;color:#fff;font-family:'Nacelle',system-ui,sans-serif;font-size:12px;line-height:normal;padding:4px 12px;border-radius:8px;transition:opacity .15s ease,transform .2s ease}
+.dk-t{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;background:#313131;color:#fff;font-family:'Nacelle',system-ui,sans-serif;font-size:14px;line-height:normal;padding:4px 12px;border-radius:8px;transition:opacity .15s ease,transform .2s ease}
 .dk-i.on{width:54px;height:54px}
 .dk-i.nb{width:46px;height:46px}
 .dk-i.on .dk-t{opacity:1;transform:translate(-50%,0)}
