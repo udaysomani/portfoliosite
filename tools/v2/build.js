@@ -29,7 +29,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/favicon.png /home/claude/portfoliosite/site/og.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -297,7 +297,9 @@ for (const P of PAGES) {
 <meta property="og:type" content="website">
 <meta property="og:image" content="${up}og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="${up}favicon.png">
+<link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="preload" href="${up}assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
@@ -335,7 +337,9 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
 <meta property="og:title" content="Resume — Uday Somani">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${up}og.png">
-<link rel="icon" type="image/png" href="${up}favicon.png">
+<link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="preload" href="${up}assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
