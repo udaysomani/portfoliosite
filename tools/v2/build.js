@@ -281,6 +281,8 @@ for (const P of PAGES) {
     while (g.length && g.find('.card-link').length < cards.length) g = g.parent();
     if (g.length) g.attr('id', 'work');
   }
+  // project card subtitles: 18px (design tweak after Figma export)
+  if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
   // headings: biggest text on the page becomes the h1
   let best = null, bestSz = 0;
   $('p').each((i, el) => { const m = ($(el).attr('style') || '').match(/font-size:clamp\([^,]+, [^,]+, (\d+)px\)/); const sz = m ? +m[1] : 0; if (sz > bestSz && $(el).text().trim().length > 2) { bestSz = sz; best = el; } });
