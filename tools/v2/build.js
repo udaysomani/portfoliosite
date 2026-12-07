@@ -12,6 +12,21 @@ const FOOTER = require('./footer.js');
 const CONTACT = require('./contact.js');
 const REVEAL = require('./reveal.js');
 const VIDEO = require('./video.js');
+const ORIGIN = 'https://udaysomani.in';
+const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
+<meta property="og:site_name" content="Uday Somani">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${ORIGIN}/${path}">
+<meta property="og:image" content="${ORIGIN}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="uday somani — portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${ORIGIN}/og.png">`;
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
@@ -33,7 +48,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -314,11 +329,7 @@ for (const P of PAGES) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${P.title}</title>
 <meta name="description" content="${P.desc}">
-<meta property="og:title" content="${P.title}">
-<meta property="og:description" content="${P.desc}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="${up}og.png">
-<meta name="twitter:card" content="summary_large_image">
+${P.key === 'home' ? shareMeta('', 'Uday Somani', 'Portfolio') : shareMeta(P.dir + '/', P.title, P.desc)}
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
@@ -358,9 +369,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + RE
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume — Uday Somani</title>
 <meta name="description" content="Resume of Uday Somani, interaction and visual designer: education, experience, co-curriculars and achievements.">
-<meta property="og:title" content="Resume — Uday Somani">
-<meta property="og:type" content="website">
-<meta property="og:image" content="${up}og.png">
+${shareMeta('resume/', 'Uday Somani — Resume', 'Resume')}
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
