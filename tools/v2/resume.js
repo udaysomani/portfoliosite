@@ -35,10 +35,10 @@ const DATA = {
       `Mentored ${b('12 professional designers')} enrolled in Prof. Anirudha Joshi’s course on user research methods for HCI.`,
       `Facilitated ${b('contextual enquiry')}, interpretation of ${b('qualitative data')}, ${b('affinity mapping')}, ${b('prototyping')}, ${b('design testing, and evaluation')}.`,
     ] },
-    { logo: 'insight', title: 'Insight, IIT Bombay', role: 'Design Manager', meta: ['2022 – 2024'], body: [
+    { logo: 'insight', photos: [['insight-1', 'Insight design team, IIT Bombay']], title: 'Insight, IIT Bombay', role: 'Design Manager', meta: ['2022 – 2024'], body: [
       `Led a ${b('5-member design team')} for social media and newsletter design for Insight’s print and web articles, for a readership of ${b('10K+')} in print and ${b('400K+')} online.`,
     ] },
-    { logo: 'moodi', title: 'Mood Indigo', role: 'Coordinator', meta: ['2022 - 2024'], body: [
+    { logo: 'moodi', photos: [['moodi-1', 'Mood Indigo team in front of a mural'], ['moodi-2', 'Mood Indigo team on scaffolding in front of a mural']], title: 'Mood Indigo', role: 'Coordinator', meta: ['2022 - 2024'], body: [
       `Designed the logo unit, schematic map, and identity for Asia’s largest college cultural fest, with ${b('100K+ visitors')} and ${b('140K+ viewers online')}.`,
     ] },
   ],
@@ -61,7 +61,7 @@ function entry(e, up) {
   const id = 'rx-b' + (++uid);
   return `<div class="rx-entry rx-exp">
 <button class="rx-head" type="button" aria-expanded="false" aria-controls="${id}">${head}${PLUS}</button>
-<div class="rx-body" id="${id}" role="region" aria-hidden="true"><div class="rx-inner"><ul>${e.body.map(li => `<li>${li}</li>`).join('')}</ul></div></div>
+<div class="rx-body" id="${id}" role="region" aria-hidden="true"><div class="rx-inner">${e.photos ? `<div class="rx-photos">${e.photos.map(([f, alt]) => `<img src="${up}img/resume-${f}.webp" alt="${alt}" width="150" height="100" loading="lazy" decoding="async">`).join('')}</div>` : ''}<ul>${e.body.map(li => `<li>${li}</li>`).join('')}</ul></div></div>
 </div>`;
 }
 
@@ -118,6 +118,9 @@ const resumeCss = `
 .rx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
 .rx-exp.open .rx-body{grid-template-rows:1fr}
 .rx-inner{overflow:hidden;min-height:0;padding-left:72px;padding-right:48px}
+.rx-photos{display:flex;flex-wrap:wrap;gap:12px;padding-top:16px;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
+.rx-exp.open .rx-photos{opacity:1;transform:none;transition-delay:.08s}
+.rx-photos img{display:block;width:150px;height:100px;border-radius:16px;object-fit:cover;background:#e8e8e8}
 .rx-inner ul{margin:0;padding:16px 0 4px 20px;font-size:16px;line-height:1.5;color:#515151;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
 .rx-exp.open .rx-inner ul{opacity:1;transform:none;transition-delay:.08s}
 .rx-inner li{margin:0 0 8px}
@@ -137,7 +140,7 @@ const resumeCss = `
   .rx-inner{padding-left:0;padding-right:0}
   .rx-inner ul{font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){.rx-plus,.rx-body,.rx-inner ul{transition:none}}
+@media (prefers-reduced-motion:reduce){.rx-plus,.rx-body,.rx-inner ul,.rx-photos{transition:none}}
 `;
 
 const resumeJs = `(function(){
