@@ -348,7 +348,9 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
 <main class="rx-page">
 ${RESUME.resumeBody(up, CONF)}
 </main>
-<script>${RESUME.resumeJs}</script>
+${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', '#top'], ['archive', 'Archive', up + '#work']])}
+<script>${RESUME.resumeJs}
+${DOCK.dockJs}</script>
 </body>
 </html>
 `;
