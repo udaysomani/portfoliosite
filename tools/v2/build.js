@@ -8,10 +8,11 @@ const SITE = __dirname + '/site';
 const HERO = require('./hero.js');
 const DOCK = require('./dock.js');
 const RESUME = require('./resume.js');
+const FOOTER = require('./footer.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
-  email: 'REPLACE_WITH_YOUR_EMAIL@example.com',
+  email: 'uday.somani@gmail.com',
   resume: 'resume/',
 };
 const PAGES = [
@@ -90,6 +91,7 @@ html{scroll-padding-top:0}
 ${HERO.heroCss}
 ${DOCK.dockCss}
 ${RESUME.resumeCss}
+${FOOTER.footerCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -283,6 +285,11 @@ for (const P of PAGES) {
   }
   // project card subtitles: 18px (design tweak after Figma export)
   if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
+  // case studies: "Also check out" section bottom padding 200 -> 100
+  if (P.key !== 'home') {
+    const ac = $('p').filter((i, el) => /Also check out/i.test($(el).text())).first();
+    ac.parents('[style*="padding-bottom:clamp(60px, 13.228vw, 200px)"]').first().each((i, el) => { $(el).attr('style', $(el).attr('style').replace('padding-bottom:clamp(60px, 13.228vw, 200px)', 'padding-bottom:clamp(40px, 6.614vw, 100px)')); });
+  }
   // headings: biggest text on the page becomes the h1
   let best = null, bestSz = 0;
   $('p').each((i, el) => { const m = ($(el).attr('style') || '').match(/font-size:clamp\([^,]+, [^,]+, (\d+)px\)/); const sz = m ? +m[1] : 0; if (sz > bestSz && $(el).text().trim().length > 2) { bestSz = sz; best = el; } });
@@ -310,6 +317,7 @@ for (const P of PAGES) {
 <main class="page"${P.key === 'home' ? ' style="padding-bottom:clamp(48px,8vw,120px)"' : ''}>
 ${$.html()}
 </main>
+${FOOTER.footerHtml(up, CONF.email)}
 ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', '#work']]) : ''}
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
@@ -350,6 +358,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
 <main class="rx-page">
 ${RESUME.resumeBody(up, CONF)}
 </main>
+${FOOTER.footerHtml(up, CONF.email)}
 ${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', '#top'], ['archive', 'Archive', up + '#work']])}
 <script>${RESUME.resumeJs}
 ${DOCK.dockJs}</script>
