@@ -105,4 +105,4 @@ const footerCss = `
 @media (prefers-reduced-motion:reduce){.ft *{transition:none!important;animation:none!important}}
 `;
 
-module.exports = { footerHtml, footerCss };
+module.exports = { footerHtml, footerCss, ICONS };

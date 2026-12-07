@@ -72,7 +72,7 @@ function section(label, items, up) {
 function resumeBody(up, CONF) {
   return `<header class="rx-header">
 <a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
-<a class="rx-cta" href="mailto:${CONF.email}">Get in Touch!</a>
+${require('./contact.js').contactHtml(CONF.email, require('./footer.js').ICONS)}
 </header>
 <div class="rx-wrap">
 <div class="rx-profile"><img class="rx-me" src="${up}img/resume/me.webp" alt="Uday Somani" width="64" height="64">

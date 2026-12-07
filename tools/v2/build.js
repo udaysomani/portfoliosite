@@ -9,6 +9,7 @@ const HERO = require('./hero.js');
 const DOCK = require('./dock.js');
 const RESUME = require('./resume.js');
 const FOOTER = require('./footer.js');
+const CONTACT = require('./contact.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
@@ -92,6 +93,7 @@ ${HERO.heroCss}
 ${DOCK.dockCss}
 ${RESUME.resumeCss}
 ${FOOTER.footerCss}
+${CONTACT.contactCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -271,7 +273,7 @@ for (const P of PAGES) {
     if ($(el).children('p,div').length) return;
     const btn = $(el).parent();
     if (t === 'Resume' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="${up}${CONF.resume}"></a>`);
-    if (t === 'Get in Touch!' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="mailto:${CONF.email}"></a>`);
+    if (t === 'Get in Touch!' && !btn.parents('a').length) btn.replaceWith(CONTACT.contactHtml(CONF.email, FOOTER.ICONS));
   });
   // logo (first image in header) -> home
   const header = $('[data-id]').filter((i, el) => $(el).find('.btn-link').length && $(el).find('.lf').length).first();
@@ -325,7 +327,7 @@ ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About M
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs + DOCK.dockJs : NAV_JS}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS}
 </script>
 </body>
 </html>
@@ -363,7 +365,8 @@ ${RESUME.resumeBody(up, CONF)}
 ${FOOTER.footerHtml(up, CONF.email)}
 ${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', '#top'], ['archive', 'Archive', up + '#work']])}
 <script>${RESUME.resumeJs}
-${DOCK.dockJs}</script>
+${DOCK.dockJs}
+${CONTACT.contactJs}</script>
 </body>
 </html>
 `;
