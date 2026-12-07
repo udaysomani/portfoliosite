@@ -11,6 +11,7 @@ const RESUME = require('./resume.js');
 const FOOTER = require('./footer.js');
 const CONTACT = require('./contact.js');
 const REVEAL = require('./reveal.js');
+const VIDEO = require('./video.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
@@ -32,7 +33,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -96,6 +97,7 @@ ${RESUME.resumeCss}
 ${FOOTER.footerCss}
 ${CONTACT.contactCss}
 ${REVEAL.revealCss}
+${VIDEO.videoCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -296,6 +298,11 @@ for (const P of PAGES) {
   }
   // header logo: vector from the logo set (Figma 64:10620)
   $('img[src$="21-5533.webp"]').each((i, el) => { const box = $(el).parent(); box.attr('style', 'width:82px;height:48px;position:relative;flex-shrink:0'); $(el).replaceWith(`<img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48" style="display:block;width:82px;height:48px">`); });
+  // Maidan tutorial card: hand-built from Figma 21:8975 with an in-page video player
+  if (P.key === 'maidan') {
+    const tv = $('[data-id="21:8975"]');
+    if (tv.length) { tv.attr('style', (tv.attr('style') || '').replace(/display:flex;flex-direction:column;align-items:flex-start;/, '').replace('min-height:500px', 'min-height:0')); tv.html(VIDEO.tutorialCardInner(up)); }
+  }
   // headings: biggest text on the page becomes the h1
   let best = null, bestSz = 0;
   $('p').each((i, el) => { const m = ($(el).attr('style') || '').match(/font-size:clamp\([^,]+, [^,]+, (\d+)px\)/); const sz = m ? +m[1] : 0; if (sz > bestSz && $(el).text().trim().length > 2) { bestSz = sz; best = el; } });
@@ -330,7 +337,7 @@ ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About M
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '')}
 </script>
 </body>
 </html>

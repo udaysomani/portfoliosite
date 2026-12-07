@@ -445,16 +445,11 @@
 </div>
 </div>
 <div data-id="21:8974" class="stk row" style="display:flex;gap:24px;align-items:flex-start;position:relative;flex-shrink:0;width:100%">
-<div data-id="21:8975" style="background-color:#b2e9ff;flex:1 0 0;min-width:0;overflow:clip;position:relative;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;width:622px;min-height:500px;max-width:100%;flex-shrink:1">
-<div style="position:relative;margin-top:clamp(14px, 3.175vw, 48px);margin-left:clamp(29px, 6.283vw, 95px);width:432px;max-width:100%;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start">
-<div data-id="21:8976" style="word-break:break-word;display:flex;flex-direction:column;gap:24px;align-items:flex-start;color:#000;width:362px;position:relative;margin-top:0px;margin-left:5px;max-width:100%;flex-shrink:0"><p style="text-box-edge:cap alphabetic;text-box-trim:trim-both;font-family:'Nacelle', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:24px;width:100%">Tutorial Video</p><p style="text-box-edge:cap alphabetic;text-box-trim:trim-both;font-family:'Nacelle', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:300;line-height:1.5;opacity:0.8;position:relative;flex-shrink:0;font-size:18px;letter-spacing:0.0100em;width:100%">A clear explainer of the conceptual model of the app, how it works, and how to set it up.</p></div>
-<div class="lf" style="width:432px;aspect-ratio:864 / 470;position:relative;margin-top:30px;margin-left:0px;max-width:100%;"><img src="../img/maidan/21-8979.webp" alt="" width="433" height="236" loading="lazy" decoding="async" style="left:0%;top:0%;width:100.1157%"></div>
-<div data-id="21:8980" style="background-color:#313131;display:flex;gap:10px;align-items:center;justify-content:center;padding-right:24px;padding-left:24px;padding-top:12px;padding-bottom:12px;border-radius:16px;position:relative;margin-top:24px;margin-left:clamp(45px, 9.854vw, 149px);width:134px;max-width:100%;flex-shrink:0" class="row">
-<p data-id="21:8981" style="word-break:break-word;font-family:'Nacelle', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:400;line-height:1.333;position:relative;flex-shrink:0;font-size:18px;color:#fff;white-space:nowrap">Watch</p>
-<div class="lf" style="width:24px;aspect-ratio:48 / 48;position:relative;flex-shrink:0;max-width:100%;"><img src="../img/maidan/21-8982.webp" alt="" width="25" height="25" loading="lazy" decoding="async" style="left:0%;top:0%;width:102.0833%"></div>
-</div>
-</div>
-</div>
+<div data-id="21:8975" style="background-color:#b2e9ff;flex:1 0 0;min-width:0;overflow:clip;position:relative;border-radius:24px;width:622px;min-height:0;max-width:100%;flex-shrink:1"><div class="tv-card">
+<div class="tv-txt"><p class="tv-h">Tutorial Video</p><p class="tv-p">A clear explainer of the conceptual model of the app, how it works, and how to set it up.</p></div>
+<a class="tv-thumb" href="https://www.youtube.com/watch?v=ifuXhdOkEh4" data-yt="ifuXhdOkEh4" target="_blank" rel="noopener" aria-label="Play the Maidan tutorial video"><img src="../img/maidan-tutorial.webp" alt="Sketch of a phone on a tripod filming a batter, with a field diagram" width="428" height="240" loading="lazy" decoding="async"></a>
+<a class="tv-btn" href="https://www.youtube.com/watch?v=ifuXhdOkEh4" data-yt="ifuXhdOkEh4" target="_blank" rel="noopener">Watch <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 18L5 16.6L14.6 7H6V5H18V17H16V8.4L6.4 18Z" fill="#fff"></path></svg></a>
+</div></div>
 <div data-id="21:8985" style="background-color:#000f18;overflow:clip;position:relative;border-radius:24px;flex-shrink:1;width:500px;display:flex;flex-direction:column;align-items:flex-start;min-height:500px;max-width:100%;min-width:0">
 <div style="position:relative;margin-top:13px;margin-left:15px;width:430px;max-width:100%;flex-shrink:0;display:flex;flex-direction:row;align-items:flex-start" class="row">
 <div class="lf" style="width:232.7px;aspect-ratio:465.4 / 948;position:relative;margin-top:0px;margin-left:0px;max-width:100%;"><img src="../img/maidan/21-8986.webp" alt="" width="234" height="475" loading="lazy" decoding="async" style="left:0%;top:0%;width:100.3438%"></div>
@@ -576,6 +571,19 @@ var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFr
 init();addEventListener('load',function(){revealAbove(innerHeight);});
 document.addEventListener('click',function(ev){var p=ev.target.closest&&ev.target.closest('.pill');if(!p)return;var s=document.getElementById(p.dataset.target);if(!s)return;
   var top=s.getBoundingClientRect().top;els.forEach(function(e){var r=e.getBoundingClientRect().top;if(r>=top-innerHeight&&r<top+innerHeight*1.2&&!e.classList.contains('in'))show(e,true);});},true);
+})();(function(){
+var last=null;
+function close(m){m.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){m.remove();},250);document.removeEventListener('keydown',m._k);if(last)last.focus();}
+function open(id){
+  var m=document.createElement('div');m.className='tv-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Maidan tutorial video');
+  m.innerHTML='<button class="tv-x" type="button" aria-label="Close video">\u00d7</button><div class="tv-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Maidan tutorial video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+  document.body.appendChild(m);document.documentElement.style.overflow='hidden';
+  requestAnimationFrame(function(){m.classList.add('on');});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.tv-x'))close(m);});
+  m._k=function(e){if(e.key==='Escape')close(m);};document.addEventListener('keydown',m._k);
+  m.querySelector('.tv-x').focus();
+}
+document.querySelectorAll('[data-yt]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();last=a;open(a.dataset.yt);});});
 })();
 </script>
 </body>
