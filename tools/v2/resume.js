@@ -61,7 +61,7 @@ function entry(e, up) {
   const id = 'rx-b' + (++uid);
   return `<div class="rx-entry rx-exp">
 <button class="rx-head" type="button" aria-expanded="false" aria-controls="${id}">${head}${PLUS}</button>
-<div class="rx-body" id="${id}" role="region" aria-hidden="true"><div class="rx-inner">${e.photos ? `<div class="rx-photos">${e.photos.map(([f, alt]) => `<img src="${up}img/resume-${f}.webp" alt="${alt}" width="150" height="100" loading="lazy" decoding="async">`).join('')}</div>` : ''}<ul>${e.body.map(li => `<li>${li}</li>`).join('')}</ul></div></div>
+<div class="rx-body" id="${id}" role="region" aria-hidden="true"><div class="rx-inner"><ul>${e.body.map(li => `<li>${li}</li>`).join('')}</ul>${e.photos ? `<div class="rx-photos">${e.photos.map(([f, alt]) => `<img src="${up}img/resume-${f}.webp" alt="${alt}" width="150" height="100" loading="lazy" decoding="async">`).join('')}</div>` : ''}</div></div>
 </div>`;
 }
 
@@ -118,7 +118,7 @@ const resumeCss = `
 .rx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
 .rx-exp.open .rx-body{grid-template-rows:1fr}
 .rx-inner{overflow:hidden;min-height:0;padding-left:72px;padding-right:48px}
-.rx-photos{display:flex;flex-wrap:wrap;gap:12px;padding-top:16px;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
+.rx-photos{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0 4px;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
 .rx-exp.open .rx-photos{opacity:1;transform:none;transition-delay:.08s}
 .rx-photos img{display:block;width:150px;height:100px;border-radius:16px;object-fit:cover;background:#e8e8e8}
 .rx-inner ul{margin:0;padding:16px 0 4px 20px;font-size:16px;line-height:1.5;color:#515151;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
