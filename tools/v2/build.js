@@ -30,7 +30,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp /home/claude/portfoliosite/site/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -290,6 +290,8 @@ for (const P of PAGES) {
     const ac = $('p').filter((i, el) => /Also check out/i.test($(el).text())).first();
     ac.parents('[style*="padding-bottom:clamp(60px, 13.228vw, 200px)"]').first().each((i, el) => { $(el).attr('style', $(el).attr('style').replace('padding-bottom:clamp(60px, 13.228vw, 200px)', 'padding-bottom:clamp(40px, 6.614vw, 100px)')); });
   }
+  // header logo: vector from the logo set (Figma 64:10620)
+  $('img[src$="21-5533.webp"]').each((i, el) => { const box = $(el).parent(); box.attr('style', 'width:82px;height:48px;position:relative;flex-shrink:0'); $(el).replaceWith(`<img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48" style="display:block;width:82px;height:48px">`); });
   // headings: biggest text on the page becomes the h1
   let best = null, bestSz = 0;
   $('p').each((i, el) => { const m = ($(el).attr('style') || '').match(/font-size:clamp\([^,]+, [^,]+, (\d+)px\)/); const sz = m ? +m[1] : 0; if (sz > bestSz && $(el).text().trim().length > 2) { bestSz = sz; best = el; } });

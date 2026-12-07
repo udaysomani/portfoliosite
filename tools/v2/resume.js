@@ -71,7 +71,7 @@ function section(label, items, up) {
 
 function resumeBody(up, CONF) {
   return `<header class="rx-header">
-<a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/resume/logo.webp" alt="uday somani" width="83" height="48"></a>
+<a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
 <a class="rx-cta" href="mailto:${CONF.email}">Get in Touch!</a>
 </header>
 <div class="rx-wrap">
@@ -87,7 +87,7 @@ ${section('Achievements', DATA.achievements, up)}
 const resumeCss = `
 .rx-page{font-family:'Nacelle',system-ui,sans-serif;color:#000;padding-bottom:200px}
 .rx-header{display:flex;align-items:center;justify-content:space-between;padding:36px 48px 16px}
-.rx-home img{display:block;width:83px;height:48px}
+.rx-home img{display:block;width:82px;height:48px}
 .rx-cta{background:#313131;color:#fff;text-decoration:none;font-size:18px;line-height:24px;padding:12px 24px;border-radius:16px;transition:background-color .2s}
 .rx-cta:hover{background:#000}
 .rx-wrap{width:1000px;max-width:calc(100% - 48px);margin:48px auto 0;display:flex;flex-direction:column;gap:96px}

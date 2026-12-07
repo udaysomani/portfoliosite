@@ -35,7 +35,7 @@ ${CAT_SHARED.map(P).join('')}
 <g class="ft-awake">${CAT_AWAKE.map(P).join('')}</g>
 </svg>`;
 
-const SMILEY = `<svg class="ft-smile" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="16.7966" cy="16.7966" r="11.9399" stroke-width="2.57697" stroke="#313131" style="filter:drop-shadow(0 1.718px 0 #313131)"/><path d="M11.8385 11.6518C11.5684 12.4417 11.4566 13.277 11.5094 14.1101C11.5621 14.9432 11.7785 15.7577 12.146 16.5072C12.5136 17.2566 13.0252 17.9264 13.6516 18.4781C14.278 19.0299 15.0069 19.4529 15.7968 19.7229C16.5866 19.993 17.422 20.1048 18.255 20.052C19.0881 19.9992 19.9026 19.7829 20.6521 19.4153C21.4016 19.0478 22.0713 18.5362 22.6231 17.9098C23.1748 17.2834 23.5978 16.5545 23.8679 15.7646" stroke-width="1.54618" stroke="#313131"/></svg>`;
+const LOGO = require('fs').readFileSync(__dirname + '/site_extra/logo-footer.svg', 'utf8').trim();
 
 const ARROW = `<svg class="ft-arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 18L5 16.6L14.6 7H6V5H18V17H16V8.4L6.4 18Z" fill="currentColor"/></svg>`;
 
@@ -54,7 +54,7 @@ function footerHtml(up, email) {
   return `<footer class="ft">
 <div class="ft-top"><span class="ft-catbox" tabindex="-1">${CAT}</span><div class="ft-rule"></div></div>
 <div class="ft-content">
-<a class="ft-logo" href="${up || './'}" aria-label="uday somani — home"><span class="ft-name">uday<br>somani</span><span class="ft-smilebox">${SMILEY}</span></a>
+<a class="ft-logo" href="${up || './'}" aria-label="uday somani — home">${LOGO}</a>
 <div class="ft-right">
 <div class="ft-chat"><p class="ft-lead">Let’s chat!</p>
 <a class="ft-mail" href="mailto:${email}"><span>${email}</span>${ARROW}</a></div>
@@ -65,6 +65,7 @@ function footerHtml(up, email) {
 }
 
 const footerCss = `
+.ft-logo svg{display:block;width:110px;height:64px}
 .ft{box-sizing:border-box;width:100%;max-width:1512px;margin:0 auto;padding:0 108px 100px;display:flex;flex-direction:column;gap:48px;font-family:'Nacelle',system-ui,sans-serif;background:#f6f6f6}
 .ft-top{display:flex;flex-direction:column;align-items:flex-end}
 .ft-catbox{display:block;width:96px;height:56px;position:relative}
@@ -81,10 +82,7 @@ const footerCss = `
 .ft-catbox:hover .ft-cat{animation:ft-perk .35s ease-out}
 @keyframes ft-perk{0%{transform:translateY(0)}40%{transform:translateY(-2px)}100%{transform:translateY(0)}}
 .ft-content{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
-.ft-logo{position:relative;display:block;width:110.52px;height:64px;color:#000;text-decoration:none;flex-shrink:0}
-.ft-name{display:block;font-weight:600;font-size:32px;line-height:32px;white-space:nowrap}
-.ft-smilebox{position:absolute;left:76.92px;top:.34px;width:33.593px;height:33.593px;display:flex;align-items:center;justify-content:center}
-.ft-smile{width:33.593px;height:33.593px;overflow:visible}
+.ft-logo{position:relative;display:block;width:110px;height:64px;color:#000;text-decoration:none;flex-shrink:0}
 .ft-right{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .ft-chat{display:flex;flex-direction:column;gap:8px}
 .ft-lead{margin:0;font-size:18px;line-height:24px;color:#8d8d8d}
