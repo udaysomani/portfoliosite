@@ -10,6 +10,7 @@ const DOCK = require('./dock.js');
 const RESUME = require('./resume.js');
 const FOOTER = require('./footer.js');
 const CONTACT = require('./contact.js');
+const REVEAL = require('./reveal.js');
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
 const CONF = {
   name: 'Uday Somani',
@@ -94,6 +95,7 @@ ${DOCK.dockCss}
 ${RESUME.resumeCss}
 ${FOOTER.footerCss}
 ${CONTACT.contactCss}
+${REVEAL.revealCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -316,6 +318,7 @@ for (const P of PAGES) {
 <link rel="preload" href="${up}assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
+${P.key === 'home' ? '' : REVEAL.revealHead}
 </head>
 <body style="background:${P.bg || '#f6f6f6'}">
 <main class="page"${P.key === 'home' ? ' style="padding-bottom:clamp(48px,8vw,120px)"' : ''}>
@@ -327,7 +330,7 @@ ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About M
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs}
 </script>
 </body>
 </html>

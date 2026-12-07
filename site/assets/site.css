@@ -218,6 +218,13 @@ html{scroll-padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){.git-btn,.git-menu li,.git-lb{transition:none!important}}
 
+
+.rvx .rv{transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--rvd,0ms)}
+.rvx .rv:not(.in){opacity:0!important;translate:0 16px}
+.rvx .rv.now{transition:none!important}
+@media (prefers-reduced-motion:reduce){.rvx .rv{transition:none!important}.rvx .rv:not(.in){opacity:1!important;translate:none}}
+@media print{.rvx .rv:not(.in){opacity:1!important;translate:none}}
+
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
