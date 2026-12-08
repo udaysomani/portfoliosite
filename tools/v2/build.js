@@ -371,8 +371,8 @@ for (const P of PAGES) {
     const V = `${up}img/ij-flows/`;
     [['21:20061', 'a', 'home', -2, -3, 'InstiJunta home screen'],
      ['21:20071', 'b', 'communities', 0, 0, 'InstiJunta communities'],
-     ['21:20073', 'a', 'archive', 0, 0, 'InstiJunta events'],
-     ['21:20083', 'b', 'events', 0, 0, 'InstiJunta event archive']].forEach(([id, bg, v, dx, dy, label]) => {
+     ['21:20073', 'a', 'events', 0, 0, 'InstiJunta events'],
+     ['21:20083', 'b', 'archive', 0, 0, 'InstiJunta event archive']].forEach(([id, bg, v, dx, dy, label]) => {
       let el = $(`[data-leaf="${id}"]`);
       if (!el.length) el = $(`img[src$="/instijunta/${id.replace(':', '-')}.webp"]`).parent('.lf');
       if (!el.length) { console.warn('loop frame missing', id); return; }
