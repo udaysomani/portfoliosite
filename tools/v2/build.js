@@ -351,6 +351,20 @@ for (const P of PAGES) {
       el.replaceWith(`<div class="lf asset" data-asset="${id}" style="position:relative;flex-shrink:0;${full ? 'width:100%' : `width:${a.rw}px;max-width:100%`};aspect-ratio:${a.rw} / ${a.rh}${k ? ';' + k : ''}"><img src="${up}img/instijunta-assets/${a.file}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`);
     }
   }
+  // InstiJunta "three lenses" cards: each card's screen collage is one flat asset, positioned as in Figma
+  if (P.key === 'instijunta') {
+    const L = JSON.parse(fs.readFileSync(__dirname + '/assets_ij/lens.json', 'utf8'));
+    const find = id => { let e = $(`[data-id="${id}"],[data-leaf="${id}"]`).first(); if (!e.length) e = $(`img[src$="/instijunta/${id.replace(':', '-')}.webp"]`).parent('.lf').first(); return e; };
+    for (const [id, a] of Object.entries(L)) {
+      const els = a.remove.map(find).filter(e => e.length);
+      if (!els.length) { console.warn('lens asset target missing', id); continue; }
+      els[0].before(`<div class="lf asset" data-asset="${id}" style="position:absolute;left:${a.left}px;top:${a.top}px;width:${a.rw}px;aspect-ratio:${a.rw} / ${a.rh}"><img src="${up}img/instijunta-assets/${a.file}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`);
+      els.forEach(e => e.remove());
+      if (els.length !== a.remove.length) console.warn('lens asset: some parts not found', id, els.length);
+    }
+    // bottom fade strips in the Time and People cards were offset outside the card; pin them to its left edge
+    ['21-20924', '21-21204'].forEach(f => { const e = $(`img[src$="/instijunta/${f}.webp"]`).parent('.lf'); e.attr('style', (e.attr('style') || '').replace(/left:\s*[\d.]+px/, 'left:0px')); });
+  }
   // Tohands goals (Figma 21:11844 / 21:11864, redesigned): tilted pills + green cards
   if (P.key === 'tohands') {
     const G = `${up}img/th-goals/`;
