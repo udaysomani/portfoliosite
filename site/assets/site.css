@@ -252,6 +252,18 @@ html{scroll-padding-top:0}
 @media (max-width:760px){.tv-card{min-height:0;padding:24px;gap:24px}.tv-p{font-size:16px}.tv-play{padding:10px 18px 10px 14px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.tv-modal,.tv-frame,.tv-thumb img,.tv-play{transition:none;animation:none!important}}
 
+
+.lv{position:relative;flex-shrink:0;width:500px;max-width:100%;aspect-ratio:1;border-radius:21.978px;overflow:hidden;background:var(--bg) center/cover no-repeat;container-type:inline-size}
+.lv-v{position:absolute;width:42.8%;height:90%;transform:translate(-50%,-50%);object-fit:cover;border-radius:4cqw;background:transparent;display:block}
+.lv-ctl{position:absolute;top:3.6cqw;right:3.6cqw;display:flex;gap:2.4cqw;opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.lv:hover .lv-ctl,.lv:has(:focus-visible) .lv-ctl{opacity:1;transform:none;pointer-events:auto}
+.lv-b{width:max(36px,12.8cqw);height:max(36px,12.8cqw);border:0;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;background:rgba(40,36,32,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,background .15s ease}
+.lv-b:hover{background:rgba(40,36,32,.78);transform:scale(1.06)}
+.lv-b:active{transform:scale(.94)}
+.lv-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lv-b svg{width:44%;height:44%}
+@media (hover:none){.lv-ctl{opacity:1;transform:none;pointer-events:auto}}
+
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}

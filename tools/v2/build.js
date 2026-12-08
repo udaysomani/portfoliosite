@@ -12,6 +12,7 @@ const FOOTER = require('./footer.js');
 const CONTACT = require('./contact.js');
 const REVEAL = require('./reveal.js');
 const VIDEO = require('./video.js');
+const LOOP = require('./loopvid.js');
 const ORIGIN = 'https://udaysomani.in';
 const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
 <meta property="og:site_name" content="Uday Somani">
@@ -48,7 +49,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -113,6 +114,7 @@ ${FOOTER.footerCss}
 ${CONTACT.contactCss}
 ${REVEAL.revealCss}
 ${VIDEO.videoCss}
+${LOOP.loopCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -364,6 +366,19 @@ for (const P of PAGES) {
 @media (max-width:700px){.thg{padding:32px 20px}.thg-pill{width:auto;min-width:240px;padding:20px 28px;gap:12px}.thg-pill img{width:38px;height:38px}.thg-pill span{font-size:24px}.thg-card{padding:20px;min-height:150px}.thg-card p{font-size:17px}}
 </style>`);
   }
+  // InstiJunta "Core flows" (Figma 21:20056): always-playing phone videos with hover controls
+  if (P.key === 'instijunta') {
+    const V = `${up}img/ij-flows/`;
+    [['21:20061', 'a', 'home', -2, -3, 'InstiJunta home screen'],
+     ['21:20071', 'b', 'communities', 0, 0, 'InstiJunta communities'],
+     ['21:20073', 'a', 'archive', 0, 0, 'InstiJunta events'],
+     ['21:20083', 'b', 'events', 0, 0, 'InstiJunta event archive']].forEach(([id, bg, v, dx, dy, label]) => {
+      let el = $(`[data-leaf="${id}"]`);
+      if (!el.length) el = $(`img[src$="/instijunta/${id.replace(':', '-')}.webp"]`).parent('.lf');
+      if (!el.length) { console.warn('loop frame missing', id); return; }
+      el.replaceWith(LOOP.loopFrame({ bg: `${V}bg-${bg}.webp`, src: `${V}${v}.mp4`, poster: fs.existsSync(`${__dirname}/site_extra/img/ij-flows/${v}.jpg`) ? `${V}${v}.jpg` : '', dx, dy, label }));
+    });
+  }
   // project card subtitles: 18px (design tweak after Figma export)
   if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
   // case studies: "Also check out" section bottom padding 200 -> 100
@@ -408,7 +423,7 @@ ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About M
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '')}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '') + (P.key === 'instijunta' ? LOOP.loopJs : '')}
 </script>
 </body>
 </html>
