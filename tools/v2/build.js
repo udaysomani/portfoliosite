@@ -48,7 +48,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/tohands-assets && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -334,6 +334,35 @@ for (const P of PAGES) {
     { const c = $('[data-id="21:12504"]'); c.addClass('th-card'); c.children().first().addClass('th-cta'); }
     $('[data-id="21:12504"]').before(`<style>.th-card{padding-bottom:24px}
 @media (max-width:700px){.th-card{min-height:0!important}.th-cta{flex-direction:column!important;width:calc(100% - 24px)!important}.th-cta>.asset{margin-left:0!important;margin-top:16px!important;width:100%!important}[data-id="21:11900"]{flex-wrap:wrap;row-gap:20px}[data-id="21:11900"]>div{width:25%;gap:10px!important}[data-id="21:11900"]>div>.asset{width:84px!important}[data-id="21:11900"] p{font-size:11px!important;white-space:normal!important;text-align:center!important}}</style>`);
+  }
+  // Tohands goals (Figma 21:11844 / 21:11864, redesigned): tilted pills + green cards
+  if (P.key === 'tohands') {
+    const G = `${up}img/th-goals/`;
+    const head = t => `<div class="thg-h"><p>${t}</p><div></div></div>`;
+    const pill = (ic, t, r) => `<div class="thg-pill" style="--r:${r}deg"><img src="${G}${ic}.svg" alt="" width="50" height="50"><span>${t}</span></div>`;
+    const card = (t, ic) => `<div class="thg-card"><p>${t}</p><div class="thg-ic">${ic}</div></div>`;
+    const img = n => `<img src="${G}${n}.svg" alt="" width="36" height="36">`;
+    $('[data-id="21:11844"]').replaceWith(`<div data-id="21:11844" class="thg">${head('What the system should feel like')}<div class="thg-pills">${pill('waving','Approachable',-2)}${pill('verified','Dependable',2)}${pill('trending','Optimistic',-2)}</div></div>`);
+    $('[data-id="21:11864"]').replaceWith(`<div data-id="21:11864" class="thg">${head('What the system needs to do')}<div class="thg-cards">${card('Be the single source of truth for design and code', img('flare'))}${card('Have a structure that an AI agent can read and scale with', img('toy'))}${card('Have components that can flex without detaching', img('fit'))}${card('Have legible text in all scenarios since money is involved', '<span class="thg-aa">aअ</span>')}</div></div>
+<style>
+.thg{display:flex;flex-direction:column;gap:24px;width:100%;padding:48px clamp(20px,12.103vw,183px);font-family:'Nacelle',system-ui,-apple-system,'Segoe UI',sans-serif}
+.thg-h{display:flex;flex-direction:column;gap:8px;width:100%}
+.thg-h p{margin:0;font-size:20px;font-weight:600;opacity:.5;color:#000}
+.thg-h div{height:1px;background:rgba(0,0,0,.12)}
+.thg-pills{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;width:100%}
+.thg-pill{box-sizing:border-box;width:360px;margin:2px 2px 4px;display:flex;align-items:center;justify-content:center;gap:16px;padding:32px;background:#fff;border-radius:64px;filter:drop-shadow(0 4px 2.5px rgba(0,0,0,.15));transform:rotate(var(--r))}
+.thg-pill img{width:50px;height:50px;margin:-1px;transform:rotate(calc(-1 * var(--r)))}
+.thg-pill span{font-size:32px;font-weight:600;line-height:1.4;color:#003814;white-space:nowrap}
+.thg-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:100%}
+.thg-card{box-sizing:border-box;background:#a8ff77;border-radius:20px;padding:28px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:16px}
+.thg-card p{margin:0;width:100%;font-size:20px;font-weight:600;line-height:1.4;color:#1d3b0c}
+.thg-ic{width:36px;height:36px;position:relative;flex-shrink:0}
+.thg-ic img{width:36px;height:36px;display:block}
+.thg-aa{position:absolute;left:calc(50% - 17.27px);top:calc(50% - 17.57px);font-family:'Geist Mono',ui-monospace,monospace;font-weight:600;font-size:24.24px;line-height:1.4;color:#3ba500;white-space:nowrap}
+@media (max-width:1200px){.thg-pills{justify-content:center}}
+@media (max-width:900px){.thg-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.thg{padding:32px 20px}.thg-pill{width:auto;min-width:240px;padding:20px 28px;gap:12px}.thg-pill img{width:38px;height:38px}.thg-pill span{font-size:24px}.thg-card{padding:20px;min-height:150px}.thg-card p{font-size:17px}}
+</style>`);
   }
   // project card subtitles: 18px (design tweak after Figma export)
   if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
