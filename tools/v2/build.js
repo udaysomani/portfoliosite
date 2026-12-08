@@ -48,7 +48,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/tohands-assets && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -303,6 +303,37 @@ for (const P of PAGES) {
     let g = cards.first().parent();
     while (g.length && g.find('.card-link').length < cards.length) g = g.parent();
     if (g.length) g.attr('id', 'work');
+  }
+  // Tohands: nodes labelled "asset" in Figma are flat images that scale, never live UI
+  if (P.key === 'tohands') {
+    const A = JSON.parse(fs.readFileSync(__dirname + '/assets_th/meta.json', 'utf8'));
+    const src = id => `${up}img/tohands-assets/${id.replace(':', '-')}.webp`;
+    const keep = st => ((st || '').match(/(^|;)\s*(margin[^:]*|align-self|flex|order):[^;]+/g) || []).map(s => s.replace(/^;/, '')).join(';');
+    const box = (id, st, fullWidth) => {
+      const a = A[id];
+      const w = fullWidth ? 'width:100%' : `width:${a.rw}px;max-width:100%`;
+      return `<div class="lf asset" data-asset="${id}" style="position:relative;flex-shrink:0;${w};aspect-ratio:${a.rw} / ${a.rh}${st ? ';' + st : ''}"><img src="${src(id)}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`;
+    };
+    const find = id => { let e = $(`[data-id="${id}"],[data-leaf="${id}"]`).first(); if (!e.length) e = $(`img[src$="/tohands/${id.replace(':', '-')}.webp"]`).parent('.lf').first(); return e; };
+    const flow = ['21:12475','21:10691','21:11833','21:11958','21:11978','21:11990','21:13475','21:13521','21:11996','21:10916','21:12505','21:10934','21:12645','21:11914','21:11908','21:11920','21:11902','21:11926','21:11932','21:11938','21:11944'];
+    for (const id of flow) {
+      const el = find(id);
+      if (!el.length) { console.warn('asset missing', id); continue; }
+      const st = el.attr('style') || '';
+      el.replaceWith(box(id, keep(st), /(^|;)width:100%/.test(st) && A[id].rw >= 1000));
+    }
+    // 85:14591 groups the store photo (21:10940) and the product cards (21:10975)
+    { const a = find('21:10940'); find('21:10975').remove(); if (a.length) a.replaceWith(box('85:14591', '', true)); }
+    // 85:14593: input-field grid inside the white card 21:12559, keep its title
+    { const card = $('[data-id="21:12559"]'); const wrap = card.children().first();
+      wrap.children().each((i, x) => { if ($(x).attr('data-id') !== '21:12583') $(x).remove(); });
+      const a = A['85:14593'];
+      card.append(`<div class="lf asset" data-asset="85:14593" style="position:relative;flex-shrink:0;margin:22.84px 0 24px ${(48 / 1146 * 100).toFixed(3)}%;width:${(a.rw / 1146 * 100).toFixed(3)}%;aspect-ratio:${a.rw} / ${a.rh}"><img src="${src('85:14593')}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`);
+      card.addClass('th-card'); }
+    // CTA card: title + flat table side by side on desktop, stacked on phones
+    { const c = $('[data-id="21:12504"]'); c.addClass('th-card'); c.children().first().addClass('th-cta'); }
+    $('[data-id="21:12504"]').before(`<style>.th-card{padding-bottom:24px}
+@media (max-width:700px){.th-card{min-height:0!important}.th-cta{flex-direction:column!important;width:calc(100% - 24px)!important}.th-cta>.asset{margin-left:0!important;margin-top:16px!important;width:100%!important}[data-id="21:11900"]{flex-wrap:wrap;row-gap:20px}[data-id="21:11900"]>div{width:25%;gap:10px!important}[data-id="21:11900"]>div>.asset{width:84px!important}[data-id="21:11900"] p{font-size:11px!important;white-space:normal!important;text-align:center!important}}</style>`);
   }
   // project card subtitles: 18px (design tweak after Figma export)
   if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
