@@ -49,7 +49,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && mkdir -p ${SITE}/img/instijunta-assets && cp ${__dirname}/assets_ij/out/*.webp ${SITE}/img/instijunta-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -336,6 +336,20 @@ for (const P of PAGES) {
     { const c = $('[data-id="21:12504"]'); c.addClass('th-card'); c.children().first().addClass('th-cta'); }
     $('[data-id="21:12504"]').before(`<style>.th-card{padding-bottom:24px}
 @media (max-width:700px){.th-card{min-height:0!important}.th-cta{flex-direction:column!important;width:calc(100% - 24px)!important}.th-cta>.asset{margin-left:0!important;margin-top:16px!important;width:100%!important}[data-id="21:11900"]{flex-wrap:wrap;row-gap:20px}[data-id="21:11900"]>div{width:25%;gap:10px!important}[data-id="21:11900"]>div>.asset{width:84px!important}[data-id="21:11900"] p{font-size:11px!important;white-space:normal!important;text-align:center!important}}</style>`);
+  }
+  // InstiJunta: nodes labelled "asset" in Figma are flat images that scale, never live UI
+  if (P.key === 'instijunta') {
+    const A = JSON.parse(fs.readFileSync(__dirname + '/assets_ij/meta.json', 'utf8'));
+    const keep = st => ((st || '').match(/(^|;)\s*(margin[^:]*|align-self|flex|order):[^;]+/g) || []).map(s => s.replace(/^;/, '')).join(';');
+    for (const id of Object.keys(A)) {
+      let el = $(`[data-id="${id}"],[data-leaf="${id}"]`).first();
+      if (!el.length) el = $(`img[src$="/instijunta/${id.replace(':', '-')}.webp"]`).parent('.lf').first();
+      if (!el.length) { console.warn('asset missing', id); continue; }
+      const a = A[id], st = el.attr('style') || '';
+      const full = /(^|;)\s*width:\s*100%/.test(st) && a.rw >= 1000;
+      const k = keep(st);
+      el.replaceWith(`<div class="lf asset" data-asset="${id}" style="position:relative;flex-shrink:0;${full ? 'width:100%' : `width:${a.rw}px;max-width:100%`};aspect-ratio:${a.rw} / ${a.rh}${k ? ';' + k : ''}"><img src="${up}img/instijunta-assets/${a.file}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`);
+    }
   }
   // Tohands goals (Figma 21:11844 / 21:11864, redesigned): tilted pills + green cards
   if (P.key === 'tohands') {
