@@ -336,7 +336,7 @@ for (const P of PAGES) {
       return `<div class="lf asset" data-asset="${id}" style="position:relative;flex-shrink:0;${w};aspect-ratio:${a.rw} / ${a.rh}${st ? ';' + st : ''}"><img src="${src(id)}" alt="" width="${Math.round(a.rw)}" height="${Math.round(a.rh)}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`;
     };
     const find = id => { let e = $(`[data-id="${id}"],[data-leaf="${id}"]`).first(); if (!e.length) e = $(`img[src$="/tohands/${id.replace(':', '-')}.webp"]`).parent('.lf').first(); return e; };
-    const flow = ['21:12475','21:10691','21:11833','21:11958','21:11978','21:11990','21:13475','21:13521','21:11996','21:10916','21:12505','21:10934','21:12645','21:11914','21:11908','21:11920','21:11902','21:11926','21:11932','21:11938','21:11944'];
+    const flow = ['21:12475','21:10691','21:11833','21:11958','21:11978','21:11990','21:13475','21:13521','21:11996','21:10916','21:12505','21:10934','21:12645','21:11914','21:11908','21:11920','21:11902','21:11926','21:11932','21:11938','21:11944','21:12685'];
     for (const id of flow) {
       const el = find(id);
       if (!el.length) { console.warn('asset missing', id); continue; }
