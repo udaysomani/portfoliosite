@@ -269,6 +269,11 @@ html{scroll-padding-top:0}
 .card-static:hover{transform:none}
 .home-sec,#interaction-design{scroll-margin-top:48px}
 
+.scroll-cue{transition:opacity .35s ease,transform .35s ease}
+.scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
+.scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+@keyframes cueBob{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(7px);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.scroll-cue img{animation:none}}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}

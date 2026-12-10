@@ -14,6 +14,7 @@ const REVEAL = require('./reveal.js');
 const VIDEO = require('./video.js');
 const LOOP = require('./loopvid.js');
 const HOME2 = require('./home2.js');
+const CUE_JS = `(function(){var c=document.querySelector('.scroll-cue');if(!c)return;var f=function(){c.classList.toggle('gone',scrollY>40);};addEventListener('scroll',f,{passive:true});f();})();`;
 const ORIGIN = 'https://udaysomani.in';
 const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
 <meta property="og:site_name" content="Uday Somani">
@@ -117,6 +118,11 @@ ${REVEAL.revealCss}
 ${VIDEO.videoCss}
 ${LOOP.loopCss}
 ${HOME2.homeCss}
+.scroll-cue{transition:opacity .35s ease,transform .35s ease}
+.scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
+.scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+@keyframes cueBob{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(7px);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.scroll-cue img{animation:none}}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -186,6 +192,8 @@ for (const P of PAGES) {
     hs.attr('id','about');
     // new homepage sections below Interaction Design
     $('[data-id="21:5557"]').attr('id', 'interaction-design').after(HOME2.homeSections(up));
+    // scroll cue (Figma 21:5554): gentle bob, fades away once the visitor scrolls
+    $('[data-leaf="21:5554"]').addClass('scroll-cue').attr('aria-hidden', 'true');
   }
   // case-study nav: sticky bar, pills scroll to named sections, back goes home
   const navEl = $('[data-id]').filter((i, el) => (NODES[$(el).attr('data-id')] || {}).name === 'nav section').first();
@@ -455,7 +463,7 @@ ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About M
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
-${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '') + (P.key === 'instijunta' ? LOOP.loopJs : '')}
+${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '') + (P.key === 'instijunta' ? LOOP.loopJs : '')}
 </script>
 </body>
 </html>
