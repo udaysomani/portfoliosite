@@ -502,6 +502,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NA
 
 // ---------- thumbnail overrides (updated in Figma after the original export) ----------
 for (const f of ['home/21-5662', 'tohands/21-14744', 'zo-astro/21-19545', 'instijunta/21-22808']) fs.copyFileSync(`${__dirname}/site_extra/img/override/maidan-thumb.webp`, `${SITE}/img/${f}.webp`);
+fs.copyFileSync(`${__dirname}/site_extra/img/override/instijunta-thumb.webp`, `${SITE}/img/home/21-5717.webp`);
 
 // ---------- archive page (Figma 124:15478) ----------
 {
