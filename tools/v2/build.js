@@ -384,6 +384,25 @@ for (const P of PAGES) {
     // bottom fade strips in the Time and People cards were offset outside the card; pin them to its left edge
     ['21-20924', '21-21204'].forEach(f => { const e = $(`img[src$="/instijunta/${f}.webp"]`).parent('.lf'); e.attr('style', (e.attr('style') || '').replace(/left:\s*[\d.]+px/, 'left:0px')); });
   }
+  // Tohands "App Calculator" section (Figma 21:12587, redesigned): intro + reference asset, old/new asset, 5 change cards
+  if (P.key === 'tohands') {
+    const sec = $('[data-id="21:12587"]');
+    const intro = sec.children('[data-id="21:12588"]').first();
+    intro.css('width', '414px').css('max-width', '100%').css('gap', '24px');
+    const img = (id, w, h, extra) => `<div class="lf asset" data-asset="${id}" style="position:relative;flex-shrink:0;${extra};aspect-ratio:${w} / ${h}"><img src="${up}img/tohands-assets/${id.replace(':', '-')}.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" style="position:absolute;left:0;top:0;width:100%;height:100%;max-width:none"></div>`;
+    const cards = ['Numerals text size increased for better legibility.', 'Removed drop shadows for a flat design to reduce visual clutter.', 'Inverted buttons to grey on white for better contrast in bright environments.', 'Added a “pressed” state for each button for visual feedback on tap.', 'Plus button made same colour as other operations, just like physical calculators.'];
+    const introHtml = $.html(intro);
+    sec.attr('style', 'display:flex;flex-direction:column;gap:clamp(20px, 2.381vw, 36px);align-items:flex-start;padding-top:clamp(16px, 2.116vw, 32px);padding-bottom:clamp(32px, 4.233vw, 64px);position:relative;flex-shrink:0;width:100%');
+    sec.html(`<div class="thc-top">${introHtml}${img('21:12593', 597, 350, 'width:597px;max-width:100%')}</div>
+${img('21:12607', 1146, 550, 'width:100%')}
+<div class="thc-cards">${cards.map(t => `<div class="thc-card"><p>${t}</p></div>`).join('')}</div>
+<style>.thc-top{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;flex-wrap:wrap}
+.thc-cards{display:flex;gap:16px;align-items:stretch;width:100%}
+.thc-card{flex:1 1 0;min-width:0;background:#fff;border-radius:20px;padding:28px 24px}
+.thc-card p{margin:0;font-family:'Nacelle',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:18px;line-height:1.5;color:#000;opacity:.8}
+@media (max-width:1100px){.thc-top{justify-content:center}.thc-cards{flex-wrap:wrap}.thc-card{flex:1 1 calc(33.333% - 11px)}}
+@media (max-width:700px){.thc-card{flex:1 1 calc(50% - 8px);padding:20px 18px}.thc-card p{font-size:16px}}</style>`);
+  }
   // Tohands goals (Figma 21:11844 / 21:11864, redesigned): tilted pills + green cards
   if (P.key === 'tohands') {
     const G = `${up}img/th-goals/`;
