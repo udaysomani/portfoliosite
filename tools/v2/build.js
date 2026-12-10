@@ -163,6 +163,9 @@ fs.writeFileSync(`${SITE}/assets/site.css`, css);
 
 // ---------- case-study nav behaviour ----------
 const NAV_JS = `(function(){
+// back button: return to wherever the visitor came from (same scroll spot); fall back to home on a direct visit
+var back=document.querySelector('.csnav a.back');
+if(back)back.addEventListener('click',function(e){try{var r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back();}}catch(err){}});
 var nav=document.querySelector('.csnav');if(!nav)return;
 var pills=[].slice.call(nav.querySelectorAll('.pill')),bar=nav.querySelector('.pills');
 var secs=pills.map(function(p){return document.getElementById(p.dataset.target);});
@@ -203,7 +206,7 @@ for (const P of PAGES) {
     navEl.addClass('csnav');
     const kids = navEl.children();
     const back = kids.eq(0), bar = kids.eq(1);
-    back.wrap(`<a class="back" href="${up || './'}" aria-label="Back to home"></a>`);
+    back.wrap(`<a class="back" href="${up || './'}" aria-label="Go back"></a>`);
     const root = navEl.parent();
     const secs = [];
     root.children('[data-id]').each((i, el) => {
