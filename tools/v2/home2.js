@@ -21,11 +21,11 @@ function section(id, title, icon, cards, up = '') {
 ${row(cards.slice(0, 2))}
 ${row(cards.slice(2, 4))}
 </div>
-${seeMore(up)}
+${seeMore(up, id)}
 </div>`;
 }
-function seeMore(up) {
-  return `<a class="see-more" href="${up}archive/">See More<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+function seeMore(up, id) {
+  return `<a class="see-more" href="${up}archive/${id ? '#' + id : ''}">See More<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
 }
 function homeSections(up) {
   const I = `${up}img/home2/`;

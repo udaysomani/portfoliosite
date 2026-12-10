@@ -14,6 +14,7 @@ const REVEAL = require('./reveal.js');
 const VIDEO = require('./video.js');
 const LOOP = require('./loopvid.js');
 const HOME2 = require('./home2.js');
+const ARCHIVE = require('./archive.js');
 const CUE_JS = `(function(){var c=document.querySelector('.scroll-cue');if(!c)return;var f=function(){c.classList.toggle('gone',scrollY>40);};addEventListener('scroll',f,{passive:true});f();})();`;
 const ORIGIN = 'https://udaysomani.in';
 const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
@@ -118,6 +119,7 @@ ${REVEAL.revealCss}
 ${VIDEO.videoCss}
 ${LOOP.loopCss}
 ${HOME2.homeCss}
+${ARCHIVE.archiveCss}
 .scroll-cue{transition:opacity .35s ease,transform .35s ease}
 .scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
 .scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -191,7 +193,7 @@ for (const P of PAGES) {
     // projects grid is the Archive target; hero is the About target
     hs.attr('id','about');
     // new homepage sections below Interaction Design
-    $('[data-id="21:5557"]').attr('id', 'interaction-design').append(HOME2.seeMore(up)).after(HOME2.homeSections(up));
+    $('[data-id="21:5557"]').attr('id', 'interaction-design').append(HOME2.seeMore(up, 'interaction-design')).after(HOME2.homeSections(up));
     // scroll cue (Figma 21:5554): gentle bob, fades away once the visitor scrolls
     $('[data-leaf="21:5554"]').addClass('scroll-cue').attr('aria-hidden', 'true');
   }
@@ -458,7 +460,7 @@ ${P.key === 'home' ? '' : REVEAL.revealHead}
 ${$.html()}
 </main>
 ${FOOTER.footerHtml(up, CONF.email)}
-${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', '#work']]) : ''}
+${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', up + 'archive/']]) : ''}
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
 (function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(s<1)e.style.zoom=s;});}
@@ -474,7 +476,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NA
   console.log('wrote', out, (html.length / 1024).toFixed(0) + 'KB');
 }
 
-// ---------- archive placeholder (real page not built yet) ----------
+// ---------- archive page (Figma 124:15478) ----------
 {
   const up = '../';
   const html = `<!doctype html>
@@ -483,8 +485,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NA
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive — Uday Somani</title>
-<meta name="description" content="Archive of Uday Somani's work — coming soon.">
-<meta name="robots" content="noindex">
+<meta name="description" content="All of Uday Somani's work: interaction design, visual design and illustration projects.">
 ${shareMeta('archive/', 'Uday Somani — Archive', 'Archive')}
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
@@ -492,10 +493,15 @@ ${shareMeta('archive/', 'Uday Somani — Archive', 'Archive')}
 <link rel="preload" href="${up}assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/site.css">
-<style>.ar{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:120px 20px;text-align:center;font-family:'Nacelle',system-ui,sans-serif}.ar h1{margin:0;font-weight:600;font-size:clamp(28px,3vw,40px)}.ar p{margin:0;font-weight:400;font-size:18px;opacity:.6}</style>
 </head>
 <body style="background:#f6f6f6">
-<main class="ar"><h1>Archive</h1><p>More work is on its way. Check back soon!</p><a class="see-more" href="${up}#interaction-design">Back to projects</a></main>
+<header class="rx-header" id="top">
+<a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
+<div class="ar-ctas"><a class="ar-resume" href="${up}${CONF.resume}">Resume</a>${CONTACT.contactHtml(CONF.email, FOOTER.ICONS)}</div>
+</header>
+<main class="ar-main">
+${ARCHIVE.archiveBody(up)}
+</main>
 ${FOOTER.footerHtml(up, CONF.email)}
 ${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', '#top']])}
 <script>${DOCK.dockJs}
@@ -505,7 +511,7 @@ ${CONTACT.contactJs}</script>
 `;
   fs.mkdirSync(SITE + '/archive', { recursive: true });
   fs.writeFileSync(SITE + '/archive/index.html', html);
-  console.log('wrote archive placeholder');
+  console.log('wrote archive');
 }
 
 // ---------- resume page (hand-built from Figma 21:5772) ----------
@@ -531,7 +537,7 @@ ${shareMeta('resume/', 'Uday Somani — Resume', 'Resume')}
 ${RESUME.resumeBody(up, CONF)}
 </main>
 ${FOOTER.footerHtml(up, CONF.email)}
-${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', '#top'], ['archive', 'Archive', up + '#work']])}
+${DOCK.dockHtml([['home', 'Home', up], ['about', 'About Me', up + '#about'], ['resume', 'Resume', '#top'], ['archive', 'Archive', up + 'archive/']])}
 <script>${RESUME.resumeJs}
 ${DOCK.dockJs}
 ${CONTACT.contactJs}</script>
