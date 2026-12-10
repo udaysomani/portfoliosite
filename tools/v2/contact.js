@@ -19,8 +19,8 @@ const contactCss = `
 .btn-link:hover>[data-id],.btn-link:focus-visible>[data-id]{background-color:#d0d0d0!important}
 .git{position:relative;display:inline-block;flex-shrink:0;z-index:60}
 .git-btn{all:unset;box-sizing:border-box;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:16px;background:#313131;color:#fff;font-family:'Nacelle',system-ui,sans-serif;font-size:18px;line-height:24px;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 rgba(0,0,0,0);transition:transform .2s cubic-bezier(.3,.7,.4,1),box-shadow .2s ease,background-color .2s ease;-webkit-tap-highlight-color:transparent}
-.git-btn:hover,.git.open .git-btn{transform:translateY(-2px);box-shadow:0 4px 2px rgba(0,0,0,.15)}
-.git-btn:active{transform:translateY(0) scale(.97);box-shadow:0 1px 1px rgba(0,0,0,.15);transition-duration:.08s}
+.git-btn:hover,.git.open .git-btn{transform:translateY(-2px);box-shadow:0 4px 4px rgba(0,0,0,.07)}
+.git-btn:active{transform:translateY(0) scale(.97);box-shadow:0 1px 2px rgba(0,0,0,.07);transition-duration:.08s}
 .git-btn:focus-visible{outline:2px solid #ff5e00;outline-offset:3px}
 .git-menu{list-style:none;margin:0;padding:0;position:absolute;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;z-index:1}
 .git-menu li{opacity:0;transform:translateY(calc(-56px * (var(--i) + 1))) scale(.5) rotate(-8deg);transition:transform .22s cubic-bezier(.55,0,.75,.3),opacity .16s ease;transition-delay:calc((3 - var(--i)) * 25ms)}
