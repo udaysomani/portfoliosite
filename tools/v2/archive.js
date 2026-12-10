@@ -26,7 +26,7 @@ function sections(up) {
       { img: A + 'sexed.webp', title: 'IITB Sex Ed Newsletter', status: 'Shipped', href: BE + '208490991/Sex-Ed-Insight-IITB-newsletter', ext: true },
       { img: A + 'moodi.webp', title: 'Mood Indigo Branding', status: 'Shipped', href: BE + '161828539/Mood-Indigo-Branding', ext: true },
     ] },
-    { id: 'illustration', title: 'Illustration',
+    { id: 'art', title: 'Art',
       icon: { src: V + 'icon-illus.webp', w: 39, h: 32.63, px: true, l: -3, t: 0, iwpx: 45, ihpx: 39.75 }, cards: [
       { title: 'Placeholder', status: 'Academic' }, { title: 'Placeholder', status: 'Academic' },
       { title: 'Placeholder', status: 'Academic' }, { title: 'Placeholder', status: 'Academic' },

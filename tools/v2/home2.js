@@ -1,4 +1,4 @@
-// Homepage: Visual Design + Illustration sections (Figma 107:12883, 107:13396), 200px below Interaction Design.
+// Homepage: Visual Design + Art sections (Figma 107:12883, 107:13396), 200px below Interaction Design.
 const F = "font-family:'Nacelle', system-ui, -apple-system, 'Segoe UI', sans-serif";
 const cap = (t, s) => `<div class="row" style="word-break:break-word;display:flex;gap:8px;align-items:flex-start;line-height:1.200;position:relative;flex-shrink:0;font-size:18px;color:#000;white-space:nowrap"><p style="${F};font-weight:600;opacity:0.8;position:relative;flex-shrink:0">${t}</p><p style="${F};font-weight:400;opacity:0.4;position:relative;flex-shrink:0">/ ${s}</p></div>`;
 const thumb = (src, alt) => src
@@ -34,7 +34,7 @@ function homeSections(up) {
     { img: I + 'cry.webp', alt: 'CRY – Child Rights and You', title: 'Work @ CRY', status: 'Shipped' },
     { img: I + 'banyan.webp', alt: 'Banyan board game', title: 'Banyan', status: 'Academic', href: 'https://www.behance.net/gallery/224095831/Banyan-Board-Game', external: true },
     { img: I + 'sur.webp', alt: 'Sur liqueur packaging', title: 'Sur Branding', status: 'Academic', href: 'https://www.behance.net/gallery/181544367/Sur-Liqueur-Visual-Identity-and-Packaging', external: true },
-  ], up) + '\n' + section('illustration', 'Illustration', { src: I + 'icon-illus.webp', w: 52, h: 43.5, l: -4, t: 0, iw: 60, ih: 53 }, [
+  ], up) + '\n' + section('art', 'Art', { src: I + 'icon-illus.webp', w: 52, h: 43.5, l: -4, t: 0, iw: 60, ih: 53 }, [
     { title: 'Placeholder', status: 'Shipped' }, { title: 'Placeholder', status: 'Shipped' },
     { title: 'Placeholder', status: 'Academic' }, { title: 'Placeholder', status: 'Academic' },
   ], up);

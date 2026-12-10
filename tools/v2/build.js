@@ -481,6 +481,9 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NA
   console.log('wrote', out, (html.length / 1024).toFixed(0) + 'KB');
 }
 
+// ---------- thumbnail overrides (updated in Figma after the original export) ----------
+for (const f of ['home/21-5662', 'tohands/21-14744', 'zo-astro/21-19545', 'instijunta/21-22808']) fs.copyFileSync(`${__dirname}/site_extra/img/override/maidan-thumb.webp`, `${SITE}/img/${f}.webp`);
+
 // ---------- archive page (Figma 124:15478) ----------
 {
   const up = '../';
@@ -490,7 +493,7 @@ ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NA
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive — Uday Somani</title>
-<meta name="description" content="All of Uday Somani's work: interaction design, visual design and illustration projects.">
+<meta name="description" content="All of Uday Somani's work: interaction design, visual design and art projects.">
 ${shareMeta('archive/', 'Uday Somani — Archive', 'Archive')}
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="${up}favicon.png">
