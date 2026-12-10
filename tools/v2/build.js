@@ -13,6 +13,7 @@ const CONTACT = require('./contact.js');
 const REVEAL = require('./reveal.js');
 const VIDEO = require('./video.js');
 const LOOP = require('./loopvid.js');
+const HOME2 = require('./home2.js');
 const ORIGIN = 'https://udaysomani.in';
 const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
 <meta property="og:site_name" content="Uday Somani">
@@ -49,7 +50,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && mkdir -p ${SITE}/img/instijunta-assets && cp ${__dirname}/assets_ij/out/*.webp ${SITE}/img/instijunta-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/home2 && cp ${__dirname}/site_extra/img/home2/* ${SITE}/img/home2/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && mkdir -p ${SITE}/img/instijunta-assets && cp ${__dirname}/assets_ij/out/*.webp ${SITE}/img/instijunta-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -115,6 +116,7 @@ ${CONTACT.contactCss}
 ${REVEAL.revealCss}
 ${VIDEO.videoCss}
 ${LOOP.loopCss}
+${HOME2.homeCss}
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
@@ -182,6 +184,8 @@ for (const P of PAGES) {
     hs.find('[data-leaf="21:5549"]').replaceWith(HERO.heroHtml(up));
     // projects grid is the Archive target; hero is the About target
     hs.attr('id','about');
+    // new homepage sections below Interaction Design
+    $('[data-id="21:5557"]').attr('id', 'interaction-design').after(HOME2.homeSections(up));
   }
   // case-study nav: sticky bar, pills scroll to named sections, back goes home
   const navEl = $('[data-id]').filter((i, el) => (NODES[$(el).attr('data-id')] || {}).name === 'nav section').first();

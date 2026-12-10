@@ -8,8 +8,8 @@ const r = v => +v.toFixed(3);
 const PANEL_POS = {
   'interaction design': [0, 0],
   'me': [224.1875, 0],
-  'illustration': [0, 224.5625],
-  'visual design': [224.1875, 224.5625],
+  'visual design': [0, 224.5625],
+  'illustration': [224.1875, 224.5625],
 };
 // Bubble group sits at (532.977, 24) in the hero section, panels frame at (543.8125, 128.6558).
 const BOX = { w: 446.046, h: 553.781 - 24 };
@@ -87,12 +87,13 @@ function say(s,col){
   clearTimeout(swapT);txt.classList.add('fade');
   swapT=setTimeout(function(){if(s===DEF){word.textContent=s;word.style.color='';}else{var k=s.indexOf(' ');word.innerHTML='<i style="font-style:normal;color:#000">'+s.slice(0,k+1)+'</i>'+s.slice(k+1);word.style.color=col;}pre.style.display=s===DEF?'':'none';txt.style.fontSize=(42*scale)+'px';txt.style.top=(14+59*(1-scale)/2)+'px';txt.classList.remove('fade');},reduce?0:150);
 }
-var active=null;
+var active=null,GO={'interaction design':'interaction-design','visual design':'visual-design','illustration':'illustration'};
 function on(p){if(active===p)return;if(active)active.classList.remove('on');active=p;if(p){p.classList.add('on');say(p.dataset.say,p.dataset.col);}else say(DEF);}
 panels.forEach(function(p){
   p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on(p);});
   p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&active===p)on(null);});
-  p.addEventListener('click',function(e){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);});
+  p.addEventListener('click',function(e){var t=document.getElementById(GO[p.getAttribute('aria-label')]);if(!t){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);return;}on(p);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
+  p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.click();}});
   p.addEventListener('focus',function(){var fv=true;try{fv=p.matches(':focus-visible');}catch(_){}if(fv)on(p);});
   p.addEventListener('blur',function(){if(active===p)on(null);});
   p.addEventListener('keydown',function(e){if(e.key==='Escape')p.blur();});

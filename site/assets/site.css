@@ -264,6 +264,11 @@ html{scroll-padding-top:0}
 .lv-b svg{width:22px;height:22px}
 @media (hover:none){.lv-ctl{opacity:1;transform:none;pointer-events:auto}}
 
+
+.card-static{cursor:default}
+.card-static:hover{transform:none}
+.home-sec,#interaction-design{scroll-margin-top:48px}
+
 @media (max-width:1100px){
   .row{flex-shrink:1}
   .row>*{flex-shrink:1!important}
