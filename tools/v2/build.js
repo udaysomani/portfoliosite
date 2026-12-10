@@ -15,6 +15,7 @@ const VIDEO = require('./video.js');
 const LOOP = require('./loopvid.js');
 const HOME2 = require('./home2.js');
 const ARCHIVE = require('./archive.js');
+const RSM = require('./rsm.js');
 const CUE_JS = `(function(){var c=document.querySelector('.scroll-cue');if(!c)return;var f=function(){c.classList.toggle('gone',scrollY>40);};addEventListener('scroll',f,{passive:true});f();})();`;
 const ORIGIN = 'https://udaysomani.in';
 const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/${path}">
@@ -120,6 +121,7 @@ ${VIDEO.videoCss}
 ${LOOP.loopCss}
 ${HOME2.homeCss}
 ${ARCHIVE.archiveCss}
+${RSM.rsmCss}
 .scroll-cue{transition:opacity .35s ease,transform .35s ease}
 .scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
 .scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
@@ -310,7 +312,7 @@ for (const P of PAGES) {
     const t = $(el).text().trim();
     if ($(el).children('p,div').length) return;
     const btn = $(el).parent();
-    if (t === 'Resume' && !btn.parents('a').length) btn.wrap(`<a class="btn-link" href="${up}${CONF.resume}"></a>`);
+    if (t === 'Resume' && !btn.parents('a').length) btn.replaceWith(RSM.resumeBtn(`${up}${CONF.resume}`));
     if (t === 'Get in Touch!' && !btn.parents('a').length) btn.replaceWith(CONTACT.contactHtml(CONF.email, FOOTER.ICONS));
   });
   // logo (first image in header) -> home
@@ -500,7 +502,7 @@ ${shareMeta('archive/', 'Uday Somani — Archive', 'Archive')}
 <body style="background:#f6f6f6">
 <header class="rx-header" id="top">
 <a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
-<div class="ar-ctas"><a class="ar-resume" href="${up}${CONF.resume}">Resume</a>${CONTACT.contactHtml(CONF.email, FOOTER.ICONS)}</div>
+<div class="ar-ctas">${RSM.resumeBtn(up + CONF.resume)}${CONTACT.contactHtml(CONF.email, FOOTER.ICONS)}</div>
 </header>
 <main class="ar-main">
 ${ARCHIVE.archiveBody(up)}
