@@ -10,7 +10,7 @@ function card(c) {
   if (c.href) return `<a class="card-link" href="${c.href}"${c.external ? ' target="_blank" rel="noopener"' : ''} aria-label="${c.title}${c.external ? ' on Behance (opens in a new tab)' : ''}">${inner}</a>`;
   return `<div class="card-link card-static">${inner}</div>`;
 }
-function section(id, title, icon, cards) {
+function section(id, title, icon, cards, up = '') {
   const row = cs => `<div class="stk row" style="display:flex;gap:clamp(14px, 3.175vw, 48px);align-items:flex-start;justify-content:center;position:relative;flex-shrink:0">${cs.map(card).join('')}</div>`;
   return `<div id="${id}" class="home-sec" style="display:flex;flex-direction:column;gap:clamp(22px, 4.762vw, 72px);align-items:center;padding-right:clamp(20px, 12.103vw, 183px);padding-left:clamp(20px, 12.103vw, 183px);position:relative;flex-shrink:0;width:100%;margin-top:calc(clamp(100px, 13.228vw, 200px) - clamp(29px, 6.349vw, 96px))">
 <div style="display:flex;gap:24px;align-items:center;position:relative;flex-shrink:0" class="row">
@@ -21,7 +21,11 @@ function section(id, title, icon, cards) {
 ${row(cards.slice(0, 2))}
 ${row(cards.slice(2, 4))}
 </div>
+${seeMore(up)}
 </div>`;
+}
+function seeMore(up) {
+  return `<a class="see-more" href="${up}archive/">See More<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
 }
 function homeSections(up) {
   const I = `${up}img/home2/`;
@@ -30,14 +34,20 @@ function homeSections(up) {
     { img: I + 'cry.webp', alt: 'CRY – Child Rights and You', title: 'Work @ CRY', status: 'Shipped' },
     { img: I + 'banyan.webp', alt: 'Banyan board game', title: 'Banyan', status: 'Academic', href: 'https://www.behance.net/gallery/224095831/Banyan-Board-Game', external: true },
     { img: I + 'sur.webp', alt: 'Sur liqueur packaging', title: 'Sur Branding', status: 'Academic', href: 'https://www.behance.net/gallery/181544367/Sur-Liqueur-Visual-Identity-and-Packaging', external: true },
-  ]) + '\n' + section('illustration', 'Illustration', { src: I + 'icon-illus.webp', w: 52, h: 43.5, l: -4, t: 0, iw: 60, ih: 53 }, [
+  ], up) + '\n' + section('illustration', 'Illustration', { src: I + 'icon-illus.webp', w: 52, h: 43.5, l: -4, t: 0, iw: 60, ih: 53 }, [
     { title: 'Placeholder', status: 'Shipped' }, { title: 'Placeholder', status: 'Shipped' },
     { title: 'Placeholder', status: 'Academic' }, { title: 'Placeholder', status: 'Academic' },
-  ]);
+  ], up);
 }
 const homeCss = `
+.see-more{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:16px;background:#313131;color:#fff;font-family:'Nacelle',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;font-size:18px;line-height:24px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.see-more svg{transition:transform .2s ease}
+.see-more:hover{background:#000;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.see-more:hover svg{transform:translateX(3px)}
+.see-more:active{transform:translateY(0);box-shadow:none}
+.see-more:focus-visible{outline:2px solid #ff5e00;outline-offset:4px}
 .card-static{cursor:default}
 .card-static:hover{transform:none}
 .home-sec,#interaction-design{scroll-margin-top:48px}
 `;
-module.exports = { homeSections, homeCss };
+module.exports = { homeSections, homeCss, seeMore };
