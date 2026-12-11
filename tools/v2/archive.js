@@ -78,9 +78,12 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
 .ar-cap .t{font-weight:600;opacity:.8}
 .ar-cap .s{font-weight:400;opacity:.4}
 .ar-ctas{display:flex;gap:16px;align-items:center}
+/* case-study footer: other 3 projects of the same discipline (Figma 21:22721) */
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:33px;row-gap:28px;width:100%;max-width:1146px}
+@media (max-width:860px){.ac-grid{column-gap:16px}}@media (max-width:600px){.ac-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1180px){.ar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.ar-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:28px}.ar-sec{padding:40px 0;gap:24px}.ar-th{border-radius:16px}.ar-cap{font-size:14px;line-height:20px;flex-wrap:wrap;white-space:normal;column-gap:6px;row-gap:0}}
 @media (max-width:520px){.ar-ti{width:28px;height:28px}}
 `;
 
-module.exports = { archiveBody, archiveCss };
+module.exports = { archiveBody, archiveCss, sections, card };

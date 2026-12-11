@@ -452,6 +452,17 @@ ${img('21:12607', 1146, 550, 'width:100%')}
   }
   // project card subtitles: 18px (design tweak after Figma export)
   if (P.key === 'home') $('.card-link [style*="font-size:20px"]').each((i, el) => { $(el).attr('style', $(el).attr('style').replace('font-size:20px', 'font-size:18px')); });
+  // case studies: "Also check out" lists the other 3 main projects of the same discipline, as archive-style cards
+  if (P.key !== 'home' && P.key !== 'archive') {
+    const ac = $('p').filter((i, el) => /Also check out/i.test($(el).text())).first();
+    const own = `${up}${P.dir}/`;
+    const sec = ARCHIVE.sections(up).find(s => s.cards.slice(0, 4).some(c => c.href === own));
+    if (ac.length && sec) {
+      const others = sec.cards.slice(0, 4).filter(c => c.href !== own);
+      ac.nextAll().remove();
+      ac.after(`<div class="ac-grid">${others.map(ARCHIVE.card).join('')}</div>`);
+    }
+  }
   // case studies: "Also check out" section bottom padding 200 -> 100
   if (P.key !== 'home') {
     const ac = $('p').filter((i, el) => /Also check out/i.test($(el).text())).first();
