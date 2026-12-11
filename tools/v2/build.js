@@ -166,7 +166,7 @@ ${RSM.rsmCss}
   .hero-x{height:auto}
 }
 `;
-fs.writeFileSync(`${SITE}/assets/site.css`, css);
+fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css);
 
 // ---------- case-study nav behaviour ----------
 const NAV_JS = `(function(){
@@ -594,6 +594,12 @@ ${CONTACT.contactJs}</script>
   console.log('wrote resume');
 }
 
+// ---------- section-title icon hover animations (home + archive) ----------
+for (const f of [`${SITE}/index.html`, `${SITE}/archive/index.html`]) {
+  const r = require('./titleicons.js').tag(fs.readFileSync(f, 'utf8'));
+  fs.writeFileSync(f, r.html);
+  console.log('title icons', f.replace(SITE, ''), r.n);
+}
 // ---------- cache-bust the stylesheet so CSS changes show up immediately ----------
 {
   const h = require('crypto').createHash('md5').update(fs.readFileSync(`${SITE}/assets/site.css`)).digest('hex').slice(0, 8);
