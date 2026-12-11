@@ -33,6 +33,8 @@ const shareMeta = (path, title, desc) => `<link rel="canonical" href="${ORIGIN}/
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${ORIGIN}/og.png">`;
 const NODES = JSON.parse(fs.readFileSync(__dirname + '/meta_nodes.json', 'utf8'));
+const CRY = require('./cry.js');
+Object.assign(NODES, CRY.NODES);
 const CONF = {
   name: 'Uday Somani',
   email: 'uday.somani@gmail.com',
@@ -43,6 +45,7 @@ const PAGES = [
   { key: 'tohands', dir: 'tohands-design-system', title: 'Tohands Design System — Uday Somani', desc: 'Case study: building the Tohands UI design system for a billing app paired with a smart calculator.' },
   { key: 'zo-astro', dir: 'zo-astro', title: 'ZO Astro — Uday Somani', desc: 'Case study: ZO Astro, an astrology product within ZO Play.' },
   { key: 'maidan', dir: 'maidan', title: 'Maidan — Uday Somani', desc: 'Case study: Maidan, a gully cricket assistant.' },
+  { key: 'cry', dir: 'cry', title: 'Work @ CRY — Uday Somani', desc: 'Visual design and illustration for Child Rights and You (CRY): flashcards, a graphic novel, a library-on-wheels van, festival collaterals and COVID comics.' },
   { key: 'instijunta', dir: 'instijunta', title: 'InstiJunta — Uday Somani', desc: 'Case study: InstiJunta, a community platform for IIT Bombay students.' },
 ];
 const PROJECTS = { 'Tohands Design System': 'tohands-design-system', 'ZO Astro': 'zo-astro', 'Maidan': 'maidan', 'InstiJunta': 'instijunta' };
@@ -53,7 +56,7 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.mkdirSync(SITE + '/assets/fonts', { recursive: true });
 
 // ---------- images ----------
-execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/home2 ${SITE}/img/archive && cp ${__dirname}/site_extra/img/home2/* ${SITE}/img/home2/ && cp ${__dirname}/site_extra/img/archive/* ${SITE}/img/archive/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && mkdir -p ${SITE}/img/instijunta-assets && cp ${__dirname}/assets_ij/out/*.webp ${SITE}/img/instijunta-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
+execSync(`cp -r ${__dirname}/out/img ${SITE}/img && mkdir -p ${SITE}/img/hero && cp ${__dirname}/hero/layers/*.webp ${SITE}/img/hero/ && cp ${__dirname}/site_extra/og.png ${SITE}/ && mkdir -p ${SITE}/img && cp ${__dirname}/site_extra/img/logo-header.svg ${__dirname}/site_extra/img/resume-*.webp ${__dirname}/site_extra/img/maidan-tutorial.webp ${SITE}/img/ && mkdir -p ${SITE}/img/cry && cp ${__dirname}/site_extra/img/cry/*.webp ${SITE}/img/cry/ && mkdir -p ${SITE}/img/home2 ${SITE}/img/archive && cp ${__dirname}/site_extra/img/home2/* ${SITE}/img/home2/ && cp ${__dirname}/site_extra/img/archive/* ${SITE}/img/archive/ && mkdir -p ${SITE}/img/ij-flows && cp ${__dirname}/site_extra/img/ij-flows/* ${SITE}/img/ij-flows/ && mkdir -p ${SITE}/img/tohands-assets ${SITE}/img/th-goals && cp ${__dirname}/site_extra/img/th-goals/*.svg ${SITE}/img/th-goals/ && cp ${__dirname}/assets_th/out/*.webp ${SITE}/img/tohands-assets/ && mkdir -p ${SITE}/img/instijunta-assets && cp ${__dirname}/assets_ij/out/*.webp ${SITE}/img/instijunta-assets/ && cp ${__dirname}/site_extra/favicon.svg ${__dirname}/site_extra/favicon.png ${__dirname}/site_extra/apple-touch-icon.png ${SITE}/`);
 
 // ---------- fonts ----------
 const FONT_FILES = [];
@@ -189,7 +192,7 @@ addEventListener('scrollend',function(){lock=0;spy();});spy();
 // ---------- pages ----------
 const { execFileSync } = require('child_process');
 for (const P of PAGES) {
-  let body = fs.readFileSync(`${__dirname}/out/${P.key}.body.html`, 'utf8');
+  let body = P.key === 'cry' ? CRY.body(P.dir ? '../' : '') : fs.readFileSync(`${__dirname}/out/${P.key}.body.html`, 'utf8');
   const $ = cheerio.load(body, null, false);
   const up = P.dir ? '../' : '';
   // interactive hero replaces the flat bubble + panels leaves
