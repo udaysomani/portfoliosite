@@ -122,6 +122,8 @@ ${LOOP.loopCss}
 ${HOME2.homeCss}
 ${ARCHIVE.archiveCss}
 ${RSM.rsmCss}
+::selection{background:#FF5E00;color:#fff}
+::-moz-selection{background:#FF5E00;color:#fff}
 .scroll-cue{transition:opacity .35s ease,transform .35s ease}
 .scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
 .scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}

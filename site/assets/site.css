@@ -318,6 +318,8 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rsm,.rsm-ic,.rsm-ic svg{transition:none!important}}
 @media (max-width:520px){.rsm{height:44px;padding:0 16px;font-size:16px;border-radius:14px}.rsm:hover,.rsm:focus-visible{padding-left:12px}.rsm:hover .rsm-ic,.rsm:focus-visible .rsm-ic{width:20px;margin-right:10px}.rsm-ic svg{width:20px;height:20px}}
 
+::selection{background:#FF5E00;color:#fff}
+::-moz-selection{background:#FF5E00;color:#fff}
 .scroll-cue{transition:opacity .35s ease,transform .35s ease}
 .scroll-cue img{animation:cueBob 1.8s ease-in-out infinite}
 .scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
