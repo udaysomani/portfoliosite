@@ -579,3 +579,15 @@ ${CONTACT.contactJs}</script>
   execSync(`mkdir -p ${SITE}/img/resume && cp ${__dirname}/site_extra/img/resume/*.webp ${SITE}/img/resume/`);
   console.log('wrote resume');
 }
+
+// ---------- cache-bust the stylesheet so CSS changes show up immediately ----------
+{
+  const h = require('crypto').createHash('md5').update(fs.readFileSync(`${SITE}/assets/site.css`)).digest('hex').slice(0, 8);
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const f = `${d}/${e.name}`;
+    if (e.isDirectory()) walk(f);
+    else if (e.name.endsWith('.html')) { const s = fs.readFileSync(f, 'utf8'); const t = s.replace(/assets\/site\.css(\?v=[0-9a-f]+)?"/g, `assets/site.css?v=${h}"`); if (t !== s) fs.writeFileSync(f, t); }
+  });
+  walk(SITE);
+  console.log('css version', h);
+}
