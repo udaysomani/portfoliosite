@@ -6,10 +6,10 @@ const DATA = {
     { logo: 'iitb', logoStyle: 'plain', title: 'IDC School of Design, IIT Bombay', role: 'Bachelor of Design', meta: ['2021 – 2025', 'CPI 8.97'] },
   ],
   experience: [
-    { logo: 'anomaly', title: 'Anomaly Bio', role: 'Design Generalist', meta: ['Mar 2026 - Present'], dummy: true, body: [
-      `Lorem ipsum dolor sit amet, consectetur adipiscing elit, working across ${b('brand, product and web')} for an early-stage biotech team.`,
-      `Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, setting up a ${b('visual identity')} and design foundations from scratch.`,
-      `Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
+    { logo: 'anomaly', title: 'Anomaly Bio', role: 'Design Generalist', meta: ['Mar 2026 - Present'], body: [
+      `Designed ${b('60+ pitch decks')} for major global food, pet care and personal care companies, along with ${b('investor memos')} and ${b('product spec sheets')}.`,
+      `Refreshed the company’s ${b('design language')} and built its two main brands, ${b('Pawsible')} (pets) and ${b('Pruv')} (people), with their sub-brands and a ${b('brand guidebook')} for each.`,
+      `Created full ${b('brand, packaging, print and web')} experiences for products, including the “Fair and Square” protein brownie, the “Pruv Protein-Fibre Matrix” powder pouch, and the skincare brand “Oddity”.`,
     ] },
     { logo: 'winzo', title: 'WinZO Games', role: 'UX/UI Designer', meta: ['Jun 2025 – Mar 2026'], body: [
       `Designed for ${b('250M+ users')}, leading cross-functional collaboration with Product, Engineering (iOS/Android), Motion, and Brand teams from discovery to launch.`,
