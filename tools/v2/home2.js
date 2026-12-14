@@ -30,7 +30,7 @@ function seeMore(up, id) {
 function homeSections(up) {
   const I = `${up}img/home2/`;
   return section('visual-design', 'Visual Design', { src: I + 'icon-visual.webp', w: 45.13, h: 41.14, l: -5, t: -2, iw: 56, ih: 53 }, [
-    { img: I + 'anomaly.webp', alt: 'Anomaly Bio', title: 'Work @ Anomaly Bio', status: 'Shipped' },
+    { img: I + 'anomaly.webp', alt: 'Anomaly Bio', title: 'Work @ Anomaly Bio', status: 'Shipped', href: up + 'anomaly/' },
     { img: I + 'cry.webp', alt: 'CRY – Child Rights and You', title: 'Work @ CRY', status: 'Shipped', href: up + 'cry/' },
     { img: I + 'banyan.webp', alt: 'Banyan board game', title: 'Banyan', status: 'Academic', href: 'https://www.behance.net/gallery/224095831/Banyan-Board-Game', external: true },
     { img: I + 'sur.webp', alt: 'Sur liqueur packaging', title: 'Sur Branding', status: 'Academic', href: 'https://www.behance.net/gallery/181544367/Sur-Liqueur-Visual-Identity-and-Packaging', external: true },

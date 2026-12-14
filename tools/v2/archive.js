@@ -19,7 +19,7 @@ function sections(up) {
     ] },
     { id: 'visual-design', title: 'Visual Design',
       icon: { src: V + 'icon-visual.webp', w: 33.85, h: 30.85, px: true, l: -3.75, t: -1.5, iwpx: 42, ihpx: 39.75 }, cards: [
-      { img: V + 'anomaly.webp', title: 'Work @ Anomaly Bio', status: 'Shipped' },
+      { img: V + 'anomaly.webp', title: 'Work @ Anomaly Bio', status: 'Shipped', href: `${up}anomaly/` },
       { img: V + 'cry.webp', title: 'Work @ CRY', status: 'Shipped', href: `${up}cry/` },
       { img: V + 'banyan.webp', title: 'Banyan', status: 'Academic', href: BE + '224095831/Banyan-Board-Game', ext: true },
       { img: V + 'sur.webp', title: 'Sur Branding', status: 'Academic', href: BE + '181544367/Sur-Liqueur-Visual-Identity-and-Packaging', ext: true },
