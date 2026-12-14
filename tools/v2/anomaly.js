@@ -51,7 +51,7 @@ ${desc.split('\n\n').map(d => `<p style="${F};font-weight:300;font-size:18px;lin
 <div class="fh" style="border-width:4px;border-color:#313131;border-style:solid;display:flex;flex:1 0 0;flex-direction:column;height:180px;align-items:flex-start;min-width:1px;overflow:clip;padding-right:clamp(20px, 3.175vw, 48px);padding-left:clamp(20px, 3.175vw, 48px);padding-top:24px;padding-bottom:24px;position:relative;border-radius:2px">
 <div style="display:flex;flex:1 0 0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:1px;position:relative;width:686px;max-width:100%">
 <div style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;flex-shrink:0"><p style="word-break:break-word;${F};font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:clamp(22px, 2.381vw, 36px);color:#000;white-space:nowrap">Work @ Anomaly Bio</p></div>
-<div class="row" style="display:flex;gap:clamp(12px, 2.646vw, 40px);align-items:center;position:relative;flex-shrink:0;width:100%">${meta('Timeline', 'Mar 2026 – Present')}${vline}${meta('Project Type', 'Full-time')}${vline}${meta('Roles', 'Branding, Visual Design')}</div>
+<div class="row" style="display:flex;gap:clamp(12px, 2.646vw, 40px);align-items:center;position:relative;flex-shrink:0;width:100%">${meta('Timeline', 'Mar 2026 - Present')}${vline}${meta('Project Type', 'Industry')}${vline}${meta('Roles', 'Brand, Packaging, Deck Design')}</div>
 </div>
 </div>
 </div>
@@ -61,10 +61,11 @@ ${img('194:12829')}
 <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start;width:414px;max-width:100%;flex-shrink:0">${h2('Overview')}<div style="display:flex;flex-direction:column;gap:30px">${para('Anomaly turns microbes into micro-factories that “brew” ingredients such as protein and fibre. This process rebuilds ingredient supply chains to produce on-tap anywhere in the world.')}${para('As the sole designer, I covered everything the company showed to the outside world: the decks that pitched it to global companies, the brands it sells under, and the packaging and websites behind them.')}</div></div>
 </div>
 <div class="stk" style="display:flex;gap:clamp(41px, 8.929vw, 135px);align-items:center;${PX};padding-top:clamp(19px, 4.233vw, 64px);padding-bottom:clamp(19px, 4.233vw, 64px);position:relative;flex-shrink:0;width:100%">
-<div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start;width:100%;max-width:100%;flex-shrink:0">${h2('My Role')}<div style="display:flex;flex-direction:column;gap:24px">${[
+<div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start;width:414px;max-width:100%;flex-shrink:0">${h2('My Role')}<div style="display:flex;flex-direction:column;gap:24px">${[
     'Designed 60+ pitch decks for major global food, pet care and personal care companies, along with investor memos and product mockups',
     'Refreshed the company’s design language and built its two main brands, Pawsible (pets) and Pruv (people), with their sub-brands and a brand guidebook for each',
     'Created full brand, packaging, print and web experiences for their product formats'].map(role).join('')}</div></div>
+${img('194:12859')}
 </div>
 </div>
 ${project('194:12861', 'Project 1', 'Pitch Design Language', 'Pitching to major multi-national companies as a disruptive ingredient supplier, Anomaly needed a design language to match its future-forward and scientific positioning.', '', full('194:12873') + pair('194:12880', '194:12882') + full('198:15261') + pair('198:15519', '198:15524'))}
