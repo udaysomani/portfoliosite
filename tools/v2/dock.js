@@ -45,9 +45,8 @@ dock.addEventListener('pointerleave',function(){set(-1);});
 var lastY=scrollY,hidden=false,acc=0;
 function off(){var r=dock.getBoundingClientRect();return Math.ceil(innerHeight-r.top+24);}
 function hide(h){if(h===hidden)return;hidden=h;if(h){dock.style.setProperty('--dk-off',off()+'px');set(-1);}dock.classList.toggle('dk-hide',h);}
-var PHONE=matchMedia('(max-width: 700px)');
 var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=scrollY,d=y-lastY;lastY=y;
-  if(y<40||PHONE.matches){acc=0;hide(false);return;}
+  if(y<40){acc=0;hide(false);return;}
   if((d>0)!==(acc>0))acc=0;acc+=d;
   if(acc>12)hide(true);else if(acc<-12)hide(false);});},{passive:true});
 dock.addEventListener('focusin',function(){hide(false);});
