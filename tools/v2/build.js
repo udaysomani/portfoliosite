@@ -169,7 +169,11 @@ ${RSM.rsmCss}
   .hero-x{height:auto}
 }
 `;
-fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css + require('./mobile.js').css);
+// Nacelle has two conflicting sets of vertical metrics: Apple uses one, Android/Windows the other, so text sits
+// ~0.09em too high there. On phones, pin every weight to the Apple set (Safari already uses it).
+const NAC_ASC = { 700: { normal: 98.88, italic: 98.78 }, 600: { normal: 97.9, italic: 97.9 } };
+const phoneFontCss = `@media (max-width:700px){\n${FONT_FILES.filter(f => f.fam === 'Nacelle').map(f => `@font-face{font-family:'Nacelle';font-style:${f.style};font-weight:${f.w};font-display:swap;src:url(fonts/${f.file}) format('woff2');ascent-override:${(NAC_ASC[f.w] || {})[f.style] || 97.61}%;descent-override:24.95%;line-gap-override:0%}`).join('\n')}\n}\n`;
+fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css + require('./mobile.js').css + phoneFontCss);
 
 // ---------- case-study nav behaviour ----------
 const NAV_JS = `(function(){

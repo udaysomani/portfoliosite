@@ -13,7 +13,7 @@ const css = `
   .hb-s{display:none}
   .hb-m{display:block;position:absolute;overflow:visible;left:17.17px;top:2.1px;filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.15))}
   .hb-m path{fill:#fbfbfb;stroke:#313131;stroke-width:4.633;paint-order:stroke;stroke-linejoin:round}
-  .hb-t{font-size:34.43px!important;top:19px!important;letter-spacing:0}
+  .hb-t{font-size:34.43px!important;top:15.8px!important;letter-spacing:0}
   ${H}{gap:0!important}
   ${H} [data-id="21:5532"]{padding:16px!important;height:68px!important;box-sizing:border-box}
   ${H} [data-id="21:5532"]>a>.lf,${H} [data-id="21:5532"]>a img{width:61.5px!important;height:36px!important}
