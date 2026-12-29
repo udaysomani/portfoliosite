@@ -414,6 +414,14 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
   .rx-header.hd-home{padding:16px;height:68px;margin:0;box-sizing:border-box}
   .rx-header.hd-home img{width:61.5px;height:36px;display:block}
   .rx-header.hd-home .ar-ctas{gap:8px}
+  /* resume sizing + spacing (Figma 277:13969) */
+  .rx-page .rx-profile{gap:16px}
+  .rx-page .rx-name{font-size:20px}
+  .rx-page .rx-sub,.rx-page .rx-label{font-size:14px;line-height:20px}
+  .rx-page .rx-txt{gap:4px}
+  .rx-page .rx-title{column-gap:6px}
+  .rx-page .rx-meta{column-gap:8.8px}
+  .rx-page .rx-logo{border-radius:10px}
   /* header buttons (Figma 257:12695). Phones keep :hover stuck after a tap, so no state may move or resize them:
      same box, same baseline, always. Resume shows its icon permanently and has no tap animation. */
   .btn-link.rsm,.git .git-btn{height:36px;border-radius:12px;font-size:14px;line-height:20px;margin:0;vertical-align:top}
