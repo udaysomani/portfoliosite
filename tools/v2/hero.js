@@ -109,11 +109,14 @@ panels.forEach(function(p){
 document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&active&&!root.contains(e.target)&&!(PHONE.matches&&!reduce))on(null);});
 // phones: panels play themselves in order, on a loop. Only runs while the hero is on screen and the tab is open;
 // a tap plays that panel and the loop carries on from there.
-var SEQ=['me','interaction design','visual design','art'].map(function(n){return [].filter.call(panels,function(p){return p.getAttribute('aria-label')===n;})[0];}).filter(Boolean),STEP=2000,lt=null,seen=true,over=false;
+var SEQ=['me','interaction design','visual design','art'].map(function(n){return [].filter.call(panels,function(p){return p.getAttribute('aria-label')===n;})[0];}).filter(Boolean),STEP=2000,REST=15000,rest=0,lt=null,seen=true,over=false;
 if(!SEQ.length||SEQ.length<panels.length)SEQ=[].slice.call(panels);
 function running(){return PHONE.matches&&!reduce&&seen&&!document.hidden&&!over;}
-function hold(ms){clearTimeout(lt);lt=null;if(running())lt=setTimeout(next,ms);}
-function next(){lt=null;if(!running())return;on(SEQ[(SEQ.indexOf(active)+1)%SEQ.length]);hold(STEP);}
+function hold(ms){clearTimeout(lt);lt=null;if(running())lt=setTimeout(next,active?ms:Math.max(ms,rest-Date.now()));}
+function next(){lt=null;if(!running())return;
+  // one full round, then back to the default state for a while before playing again
+  if(active===SEQ[SEQ.length-1]){on(null);rest=Date.now()+REST;hold(REST);return;}
+  on(SEQ[SEQ.indexOf(active)+1]);hold(STEP);}
 root.addEventListener('pointerover',function(e){if(e.pointerType==='mouse'&&!over){over=true;hold(0);}});
 root.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){over=false;hold(800);}});
 document.addEventListener('visibilitychange',function(){hold(800);});
