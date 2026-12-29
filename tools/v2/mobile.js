@@ -3,9 +3,8 @@
 // header, hero, nav bar, then the scroll arrow near the bottom. Projects start right below it.
 const H = '#work[data-id="21:5529"]';
 const css = `
-.hb-m,.hb-x{display:none}
+.hb-m{display:none}
 .hb-x{font-style:normal}
-@media (min-width:700.02px){.hb-x{display:inline}}
 @media (max-width:700px){
   .hb-s{display:none}
   .hb-m{display:block;position:absolute;overflow:visible;left:17.17px;top:2.1px;filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.15))}
