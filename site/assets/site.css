@@ -423,10 +423,19 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
   .rsm .rsm-t,.rsm:hover .rsm-t,.rsm:focus-visible .rsm-t{font-weight:400;transition:none}
   .rsm .rsm-t::after{content:none}
   #work[data-id="21:5529"] .home-sec{margin-top:98px!important}
-  #work[data-id="21:5529"] #interaction-design,#work[data-id="21:5529"] .home-sec{padding-left:20px!important;padding-right:20px!important;gap:24px!important}
-  #work[data-id="21:5529"] #interaction-design>div:nth-child(2),#work[data-id="21:5529"] .home-sec>div:nth-child(2){width:100%!important;max-width:350px!important;gap:32px!important}
+  #work[data-id="21:5529"] #interaction-design,#work[data-id="21:5529"] .home-sec{padding-left:20px!important;padding-right:20px!important;gap:32px!important}
+  #work[data-id="21:5529"] #interaction-design>div:nth-child(2),#work[data-id="21:5529"] .home-sec>div:nth-child(2){width:100%!important;max-width:300px!important;gap:32px!important}
   #work[data-id="21:5529"] .stk{gap:32px!important}
+  /* cards + See More (Figma 257:13323), same for every section */
   #work[data-id="21:5529"] .card-link>div{gap:12px!important}
+  #work[data-id="21:5529"] .card-link .lf{border-radius:24px}
+  #work[data-id="21:5529"] .card-link .row{gap:6px!important;font-size:16px!important;line-height:24px!important}
+  #work[data-id="21:5529"] #interaction-design .stk:last-child>:first-child{order:2}
+  #work[data-id="21:5529"] .see-more{height:36px;box-sizing:border-box;padding:0 16px;gap:6px;border-radius:12px;font-size:14px;line-height:20px}
+  #work[data-id="21:5529"] .see-more svg{width:12px;height:12px}
+  #work[data-id="21:5529"] .see-more:hover{transform:none;box-shadow:none;background:#313131}
+  #work[data-id="21:5529"] .see-more:hover svg{transform:none}
+  #work[data-id="21:5529"] .see-more:active{background:#000}
   #work[data-id="21:5529"] .ti-row{gap:12px!important}
   #work[data-id="21:5529"] .ti-row p,#work[data-id="21:5529"] .ti-row h2{font-size:20px!important;white-space:nowrap!important}
   #work[data-id="21:5529"] .ti-ic{zoom:.7}

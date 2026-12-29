@@ -31,10 +31,19 @@ const css = `
   .rsm .rsm-t,.rsm:hover .rsm-t,.rsm:focus-visible .rsm-t{font-weight:400;transition:none}
   .rsm .rsm-t::after{content:none}
   ${H} .home-sec{margin-top:98px!important}
-  ${H} #interaction-design,${H} .home-sec{padding-left:20px!important;padding-right:20px!important;gap:24px!important}
-  ${H} #interaction-design>div:nth-child(2),${H} .home-sec>div:nth-child(2){width:100%!important;max-width:350px!important;gap:32px!important}
+  ${H} #interaction-design,${H} .home-sec{padding-left:20px!important;padding-right:20px!important;gap:32px!important}
+  ${H} #interaction-design>div:nth-child(2),${H} .home-sec>div:nth-child(2){width:100%!important;max-width:300px!important;gap:32px!important}
   ${H} .stk{gap:32px!important}
+  /* cards + See More (Figma 257:13323), same for every section */
   ${H} .card-link>div{gap:12px!important}
+  ${H} .card-link .lf{border-radius:24px}
+  ${H} .card-link .row{gap:6px!important;font-size:16px!important;line-height:24px!important}
+  ${H} #interaction-design .stk:last-child>:first-child{order:2}
+  ${H} .see-more{height:36px;box-sizing:border-box;padding:0 16px;gap:6px;border-radius:12px;font-size:14px;line-height:20px}
+  ${H} .see-more svg{width:12px;height:12px}
+  ${H} .see-more:hover{transform:none;box-shadow:none;background:#313131}
+  ${H} .see-more:hover svg{transform:none}
+  ${H} .see-more:active{background:#000}
   ${H} .ti-row{gap:12px!important}
   ${H} .ti-row p,${H} .ti-row h2{font-size:20px!important;white-space:nowrap!important}
   ${H} .ti-ic{zoom:.7}
