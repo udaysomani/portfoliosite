@@ -424,6 +424,19 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
   .rx-page .rx-title{column-gap:6px}
   .rx-page .rx-meta{column-gap:8.8px}
   .rx-page .rx-logo{border-radius:10px}
+  /* archive (Figma 277:14184), same treatment for every section */
+  .ar-main .ar-title{margin:0 20px;padding:48px 0 11px;justify-content:flex-start;gap:12px;font-size:24px;line-height:34px;border-bottom:1px solid rgba(0,0,0,.1)}
+  .ar-main .ar-ti{width:24px;height:24px}
+  .ar-main .ar-sec{width:calc(100% - 40px)}
+  .ar-main .ar-sh{gap:12px}
+  .ar-main .ar-sh h2{font-size:20px;line-height:28px}
+  .ar-main .ar-ic{zoom:.7}
+  .ar-main .ti-boat{zoom:.75}
+  .ar-main .ar-grid{row-gap:24px}
+  .ar-main .ar-card{gap:10px}
+  .ar-main .ar-cap{line-height:21px}
+  .ar-main .ar-cap .t{opacity:.6}
+  .ar-main .ar-cap .s{display:none}
   /* header buttons (Figma 257:12695). Phones keep :hover stuck after a tap, so no state may move or resize them:
      same box, same baseline, always. Resume shows its icon permanently and has no tap animation. */
   .btn-link.rsm,.git .git-btn{height:36px;border-radius:12px;font-size:14px;line-height:20px;margin:0;vertical-align:top}
