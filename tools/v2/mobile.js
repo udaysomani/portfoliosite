@@ -18,7 +18,7 @@ const css = `
   ${H} [data-id="21:5532"]{padding:16px!important;height:68px!important;box-sizing:border-box}
   ${H} [data-id="21:5532"]>a>.lf,${H} [data-id="21:5532"]>a img{width:61.5px!important;height:36px!important}
   ${H} [data-id="21:5538"]{gap:8px!important}
-  /* archive: same header as home */
+  /* archive + resume: same header as home */
   .rx-header.hd-home{padding:16px;height:68px;margin:0;box-sizing:border-box}
   .rx-header.hd-home img{width:61.5px;height:36px;display:block}
   .rx-header.hd-home .ar-ctas{gap:8px}

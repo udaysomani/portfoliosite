@@ -70,7 +70,7 @@ function section(label, items, up) {
 }
 
 function resumeBody(up, CONF) {
-  return `<header class="rx-header">
+  return `<header class="rx-header hd-home">
 <a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
 ${require('./contact.js').contactHtml(CONF.email, require('./footer.js').ICONS)}
 </header>
