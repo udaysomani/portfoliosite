@@ -16,10 +16,20 @@ const css = `
   .hb-t{font-size:34.43px!important;top:19px!important;letter-spacing:0}
   ${H}{gap:0!important}
   ${H} [data-id="21:5532"]{padding:16px!important;height:68px!important;box-sizing:border-box}
-  ${H} [data-id="21:5532"]>a>.lf,${H} [data-id="21:5532"]>a img{width:55px!important;height:32px!important}
+  ${H} [data-id="21:5532"]>a>.lf,${H} [data-id="21:5532"]>a img{width:61.5px!important;height:36px!important}
   ${H} [data-id="21:5538"]{gap:8px!important}
-  ${H} .rsm,${H} .git-btn{height:36px;padding:0 14px;border-radius:10px;font-size:14px;line-height:20px}
-  ${H} .rsm:hover,${H} .rsm:focus-visible{padding-left:10px}
+  /* header buttons (Figma 257:12695). Phones keep :hover stuck after a tap, so no state may move or resize them:
+     same box, same baseline, always. Resume shows its icon permanently and has no tap animation. */
+  .btn-link.rsm,.git .git-btn{height:36px;border-radius:12px;font-size:14px;line-height:20px;margin:0;vertical-align:top}
+  .git{height:36px;vertical-align:top}
+  .git .git-btn{padding:0 16px}
+  .btn-link.rsm,.btn-link.rsm:hover,.btn-link.rsm:focus-visible,.btn-link.rsm:active{padding:0 14.5px;border:1.5px solid #d0d0d0;background:#fff;transform:none;box-shadow:none;transition:none}
+  .git .git-btn:hover,.git .git-btn:active,.git.open .git-btn{transform:none;box-shadow:none}
+  .git:not(.open) .git-btn:hover{background:#313131}
+  .rsm .rsm-ic,.rsm:hover .rsm-ic,.rsm:focus-visible .rsm-ic{width:16px;height:16px;margin-right:6px;transition:none}
+  .rsm .rsm-ic svg,.rsm:hover .rsm-ic svg,.rsm:focus-visible .rsm-ic svg{width:16px;height:16px;opacity:1;transform:none;transition:none}
+  .rsm .rsm-t,.rsm:hover .rsm-t,.rsm:focus-visible .rsm-t{font-weight:400;transition:none}
+  .rsm .rsm-t::after{content:none}
   ${H} .home-sec{margin-top:98px!important}
   ${H} #interaction-design,${H} .home-sec{padding-left:20px!important;padding-right:20px!important;gap:24px!important}
   ${H} #interaction-design>div:nth-child(2),${H} .home-sec>div:nth-child(2){width:100%!important;max-width:350px!important;gap:32px!important}
@@ -35,8 +45,8 @@ const css = `
   .dock{top:var(--nav-top)}
   ${H} [data-id="21:5530"]{height:var(--mh)!important}
   ${H} #about{height:calc(var(--nav-top) - 68px)!important;padding:0!important;overflow:visible!important}
-  ${H} #about::before{content:'';flex:2 1 0}
-  ${H} #about::after{content:'';flex:3 1 0}
+  ${H} #about::before{content:'';flex:1 1 0}
+  ${H} #about::after{content:'';flex:2 1 0}
   ${H} .scroll-cue{position:absolute!important;left:calc(50% - 12px)!important;top:calc(var(--mh) - var(--cue-b) - 24px)!important}
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.dock,.dock.dk-hide{transition:none}}
