@@ -169,11 +169,20 @@ ${RSM.rsmCss}
   .hero-x{height:auto}
 }
 `;
+// Phones have no hover, but a tap leaves :hover stuck on. Every :hover rule is therefore limited to widths above 700px.
+// Kept on phones: InstiJunta video controls (a tap reveals them), the footer cat, and :not(:hover) states.
+const desktopHover = src => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/([^{}]*):hover([^{}]*)\{([^{}]*)\}/g, rule => {
+  const at = rule.indexOf('{'), sel = rule.slice(0, at), body = rule.slice(at);
+  const isHover = s => /:hover/.test(s.replace(/:not\(:hover\)/g, '')) && !/\.lv\b|\.lv-b|\.ft-catbox/.test(s);
+  const list = sel.split(','), hov = list.filter(isHover), rest = list.filter(s => !isHover(s));
+  if (!hov.length) return rule;
+  return `${rest.length ? rest.join(',') + body : ''}\n@media (min-width:700.02px){${hov.join(',').trim()}${body}}`;
+});
 // Nacelle has two conflicting sets of vertical metrics: Apple uses one, Android/Windows the other, so text sits
 // ~0.09em too high there. On phones, pin every weight to the Apple set (Safari already uses it).
 const NAC_ASC = { 700: { normal: 98.88, italic: 98.78 }, 600: { normal: 97.9, italic: 97.9 } };
 const phoneFontCss = `@media (max-width:700px){\n${FONT_FILES.filter(f => f.fam === 'Nacelle').map(f => `@font-face{font-family:'Nacelle';font-style:${f.style};font-weight:${f.w};font-display:swap;src:url(fonts/${f.file}) format('woff2');ascent-override:${(NAC_ASC[f.w] || {})[f.style] || 97.61}%;descent-override:24.95%;line-gap-override:0%}`).join('\n')}\n}\n`;
-fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css + require('./mobile.js').css + phoneFontCss);
+fs.writeFileSync(`${SITE}/assets/site.css`, desktopHover(css + require('./titleicons.js').css) + require('./mobile.js').css + phoneFontCss);
 
 // ---------- case-study nav behaviour ----------
 const NAV_JS = `(function(){

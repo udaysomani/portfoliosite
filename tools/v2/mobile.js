@@ -34,7 +34,8 @@ const css = `
   .rx-page .rx-logo{border-radius:10px}
   /* archive (Figma 277:14184), same treatment for every section */
   .ar-main .ar-title{margin:0 20px;padding:48px 0 11px;justify-content:flex-start;gap:12px;font-size:24px;line-height:34px;border-bottom:1px solid rgba(0,0,0,.1)}
-  .ar-main .ar-ti{width:24px;height:24px}
+  .ar-main .ar-ti{display:none}
+  .tv-thumb .tv-play{animation:tv-pulse 2.4s ease-out 1s infinite}
   .ar-main .ar-sec{width:calc(100% - 40px)}
   .ar-main .ar-sh{gap:12px}
   .ar-main .ar-sh h2{font-size:20px;line-height:28px}
