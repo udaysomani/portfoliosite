@@ -6,6 +6,10 @@ const css = `
 .hb-m{display:none}
 .hb-x{font-style:normal}
 @media (max-width:700px){
+  /* nav slides down and fades out: browser bars collapsing make the screen taller, so sliding alone can leave it peeking */
+  .dock{transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s ease,visibility 0s}
+  .dock.dk-hide{opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.55,0,.75,.3),opacity .28s ease .04s,visibility 0s .36s}
+  .dock.dk-hide .dk-bar{pointer-events:none}
   .hb-s{display:none}
   .hb-m{display:block;position:absolute;overflow:visible;left:17.17px;top:2.1px;filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.15))}
   .hb-m path{fill:#fbfbfb;stroke:#313131;stroke-width:4.633;paint-order:stroke;stroke-linejoin:round}
@@ -35,5 +39,6 @@ const css = `
   ${H} #about::after{content:'';flex:3 1 0}
   ${H} .scroll-cue{position:absolute!important;left:calc(50% - 12px)!important;top:calc(var(--mh) - var(--cue-b) - 24px)!important}
 }
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.dock,.dock.dk-hide{transition:none}}
 `;
 module.exports = { css };
