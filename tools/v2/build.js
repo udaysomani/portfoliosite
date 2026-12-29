@@ -546,7 +546,7 @@ ${shareMeta('archive/', 'Uday Somani — Archive', 'Archive')}
 <link rel="stylesheet" href="${up}assets/site.css">
 </head>
 <body style="background:#f6f6f6">
-<header class="rx-header" id="top">
+<header class="rx-header hd-home" id="top">
 <a href="${up}" aria-label="Home" class="rx-home"><img src="${up}img/logo-header.svg" alt="uday somani" width="82" height="48"></a>
 <div class="ar-ctas">${RSM.resumeBtn(up + CONF.resume)}${CONTACT.contactHtml(CONF.email, FOOTER.ICONS)}</div>
 </header>
