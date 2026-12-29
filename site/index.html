@@ -139,7 +139,9 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,PHONE=matchMed
 function measure(s){var m=document.createElement('span');m.className='hb-t';m.style.cssText='visibility:hidden;position:absolute;left:0;top:0;transform:none;font-size:42px';m.innerHTML=(s===DEF?'Hi, I\u2019m ':'')+'<span>'+s+'</span>';document.body.appendChild(m);var w=m.getBoundingClientRect().width;document.body.removeChild(m);return w;}
 function draw(g){if(PHONE.matches)pathM.setAttribute('d',bubblePhone(g));else path.setAttribute('d',bubblePath(-g,g));}
 function tween(to){if(reduce){cur=to;draw(cur);return;}var from=cur,t0=performance.now();cancelAnimationFrame(anim);(function step(t){var p=Math.min(1,(t-t0)/300),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cur=from+(to-from)*e;draw(cur);if(p<1)anim=requestAnimationFrame(step);})(t0);}
+var lastSay=DEF;
 function say(s,col){
+  if(PHONE.matches&&s===lastSay)return;lastSay=s;
   if(!BASE_TW)BASE_TW=measure(DEF);
   var tw=measure(s),z=parseFloat(root.style.zoom)||1,avail=document.documentElement.clientWidth/z-16;
   var need=446.046+Math.max(0,tw-BASE_TW),scale=1;
@@ -154,13 +156,28 @@ function on(p){if(active===p)return;if(active)active.classList.remove('on');acti
 panels.forEach(function(p){
   p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on(p);});
   p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&active===p)on(null);});
-  p.addEventListener('click',function(e){var t=document.getElementById(GO[p.getAttribute('aria-label')]);if(!t||PHONE.matches){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);return;}on(p);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
+  p.addEventListener('click',function(e){var t=document.getElementById(GO[p.getAttribute('aria-label')]);if(PHONE.matches&&!reduce){on(p);hold(4000);return;}if(!t||PHONE.matches){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);return;}on(p);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
   p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.click();}});
   p.addEventListener('focus',function(){var fv=true;try{fv=p.matches(':focus-visible');}catch(_){}if(fv)on(p);});
   p.addEventListener('blur',function(){if(active===p)on(null);});
   p.addEventListener('keydown',function(e){if(e.key==='Escape')p.blur();});
 });
-document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&active&&!root.contains(e.target))on(null);});
+document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&active&&!root.contains(e.target)&&!(PHONE.matches&&!reduce))on(null);});
+// phones: panels play themselves in order, on a loop. Only runs while the hero is on screen and the tab is open;
+// a tap plays that panel and the loop carries on from there.
+var SEQ=['me','interaction design','visual design','art'].map(function(n){return [].filter.call(panels,function(p){return p.getAttribute('aria-label')===n;})[0];}).filter(Boolean),STEP=2000,lt=null,seen=true,over=false;
+if(!SEQ.length||SEQ.length<panels.length)SEQ=[].slice.call(panels);
+function running(){return PHONE.matches&&!reduce&&seen&&!document.hidden&&!over;}
+function hold(ms){clearTimeout(lt);lt=null;if(running())lt=setTimeout(next,ms);}
+function next(){lt=null;if(!running())return;on(SEQ[(SEQ.indexOf(active)+1)%SEQ.length]);hold(STEP);}
+root.addEventListener('pointerover',function(e){if(e.pointerType==='mouse'&&!over){over=true;hold(0);}});
+root.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){over=false;hold(800);}});
+document.addEventListener('visibilitychange',function(){hold(800);});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(v!==seen){seen=v;hold(600);}},{threshold:.25}).observe(root);
+function live(){root.querySelector('.hb').setAttribute('aria-live',PHONE.matches&&!reduce?'off':'polite');}
+function sw(){live();if(!PHONE.matches&&active)on(null);hold(1200);}
+if(PHONE.addEventListener)PHONE.addEventListener('change',sw);
+live();if(document.readyState==='complete')hold(1200);else addEventListener('load',function(){hold(1200);});
 })();(function(){
 var dock=document.querySelector('.dock');if(!dock)return;
 var items=[].slice.call(dock.querySelectorAll('.dk-i'));
