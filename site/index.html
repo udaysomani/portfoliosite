@@ -156,7 +156,7 @@ function on(p){if(active===p)return;if(active)active.classList.remove('on');acti
 panels.forEach(function(p){
   p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on(p);});
   p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&active===p)on(null);});
-  p.addEventListener('click',function(e){var t=document.getElementById(GO[p.getAttribute('aria-label')]);if(PHONE.matches&&!reduce){on(p);hold(4000);return;}if(!t||PHONE.matches){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);return;}on(p);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
+  p.addEventListener('click',function(e){var t=document.getElementById(GO[p.getAttribute('aria-label')]);if(!t&&PHONE.matches&&!reduce){on(p);hold(4000);return;}if(!t){if(e.pointerType&&e.pointerType==='mouse')return;on(active===p?null:p);return;}on(p);if(PHONE.matches)hold(4000);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
   p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.click();}});
   p.addEventListener('focus',function(){var fv=true;try{fv=p.matches(':focus-visible');}catch(_){}if(fv)on(p);});
   p.addEventListener('blur',function(){if(active===p)on(null);});
