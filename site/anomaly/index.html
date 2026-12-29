@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/nacelle-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/nacelle-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=384b83ee">
+<link rel="stylesheet" href="../assets/site.css?v=322c0ba4">
 <script>document.documentElement.classList.add('rvx');setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove('rvx')},2500)</script>
 </head>
 <body style="background:#f6f6f6">
@@ -136,7 +136,7 @@
 
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
-(function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw)*(e.classList.contains('hero-x')&&matchMedia('(max-width: 700px)').matches?0.84:1);if(s<1)e.style.zoom=s;});}
+(function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(e.classList.contains('hero-x')&&matchMedia('(max-width: 700px)').matches){s=Math.min(.697,s);if(matchMedia('(min-height: 480px)').matches)s=Math.max(.4,Math.min(s,(p.clientHeight-32)/530));}if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
 (function(){
 // back button: return to wherever the visitor came from (same scroll spot); fall back to home on a direct visit

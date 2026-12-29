@@ -169,7 +169,7 @@ ${RSM.rsmCss}
   .hero-x{height:auto}
 }
 `;
-fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css);
+fs.writeFileSync(`${SITE}/assets/site.css`, css + require('./titleicons.js').css + require('./mobile.js').css);
 
 // ---------- case-study nav behaviour ----------
 const NAV_JS = `(function(){
@@ -506,7 +506,7 @@ ${FOOTER.footerHtml(up, CONF.email)}
 ${P.key === 'home' ? DOCK.dockHtml([['home', 'Home', '#top'], ['about', 'About Me', '#about'], ['resume', 'Resume', up + CONF.resume], ['archive', 'Archive', up + 'archive/']]) : ''}
 <script>
 /* Free-positioned cards keep their exact Figma layout and scale down to fit narrow screens. */
-(function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw)*(e.classList.contains('hero-x')&&matchMedia('(max-width: 700px)').matches?0.84:1);if(s<1)e.style.zoom=s;});}
+(function(){function fit(){document.querySelectorAll('[data-dw]').forEach(function(e){e.style.zoom='';var p=e.parentElement,cs=getComputedStyle(p),avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),s=Math.min(1,avail/+e.dataset.dw);if(e.classList.contains('hero-x')&&matchMedia('(max-width: 700px)').matches){s=Math.min(.697,s);if(matchMedia('(min-height: 480px)').matches)s=Math.max(.4,Math.min(s,(p.clientHeight-32)/530));}if(s<1)e.style.zoom=s;});}
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)});fit();})();
 ${P.key === 'home' ? HERO.heroJs + DOCK.dockJs + CONTACT.contactJs + CUE_JS : NAV_JS + REVEAL.revealJs + (P.key === 'maidan' ? VIDEO.videoJs : '') + (P.key === 'instijunta' ? LOOP.loopJs : '')}
 </script>
