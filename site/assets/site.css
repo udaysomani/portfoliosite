@@ -420,9 +420,11 @@ a.ar-card:focus-visible .ar-th{outline:2px solid #ff5e00;outline-offset:3px}
   .rx-header.hd-home .ar-ctas{gap:8px}
   /* resume sizing + spacing (Figma 297:9508) */
   .rx-page .rx-profile{gap:16px}
-  .rx-page .rx-wrap{gap:30px}
-  .rx-page .rx-sec{border-top:1px solid rgba(0,0,0,.1);padding-top:29px}
-  .rx-page .rx-sec:last-child{border-bottom:1px solid rgba(0,0,0,.1);padding-bottom:29px}
+  .rx-page .rx-wrap{gap:24px;margin-top:24px}
+  .rx-page .rx-me{width:56px;height:56px;border-radius:11.2px}
+  .rx-page .rx-name{font-size:20px}
+  .rx-page .rx-sec{border-top:1px solid rgba(0,0,0,.1);padding-top:23px}
+  .rx-page .rx-sec:last-child{border-bottom:1px solid rgba(0,0,0,.1);padding-bottom:23px}
   .rx-page .rx-sub,.rx-page .rx-label{font-size:14px;line-height:20px}
   .rx-page .rx-txt{gap:4px}
   .rx-page .rx-title{column-gap:6px;font-size:14px;line-height:20px}
