@@ -22,15 +22,16 @@ const css = `
   .rx-header.hd-home{padding:16px;height:68px;margin:0;box-sizing:border-box}
   .rx-header.hd-home img{width:61.5px;height:36px;display:block}
   .rx-header.hd-home .ar-ctas{gap:8px}
-  /* resume sizing + spacing (Figma 277:13969) */
+  /* resume sizing + spacing (Figma 297:9508) */
   .rx-page .rx-profile{gap:16px}
   .rx-page .rx-wrap{gap:30px}
   .rx-page .rx-sec{border-top:1px solid rgba(0,0,0,.1);padding-top:29px}
   .rx-page .rx-sec:last-child{border-bottom:1px solid rgba(0,0,0,.1);padding-bottom:29px}
   .rx-page .rx-sub,.rx-page .rx-label{font-size:14px;line-height:20px}
   .rx-page .rx-txt{gap:4px}
-  .rx-page .rx-title{column-gap:6px}
-  .rx-page .rx-meta{column-gap:8.8px}
+  .rx-page .rx-title{column-gap:6px;font-size:14px;line-height:20px}
+  .rx-page .rx-meta{column-gap:6px;font-size:12px;line-height:17px}
+  .rx-page .rx-inner ul{font-size:14px}
   .rx-page .rx-logo{border-radius:10px}
   /* archive (Figma 277:14184), same treatment for every section */
   .ar-main .ar-title{margin:0 20px;padding:48px 0 11px;justify-content:flex-start;gap:12px;font-size:24px;line-height:34px;border-bottom:1px solid rgba(0,0,0,.1)}
